@@ -1,0 +1,21 @@
+Welcome to the dartR wiki!
+
+### Changelog
+
+**Version 0.84**  
+new function gl.ibd to calculate isolation by distance
+
+
+**Version 0.83**  
+new function **gl.report.ld** (linkage disequilibrium per population)  
+new function **gl.hwe.pop** (fast hardy-weinberg test over loci and populations)
+
+**Version 0.82**  
+new function **gl.outflank**  (integrated into dartR now, no need to install via github)
+
+**Version 0.81**  
+new function **gl.assign** and **gl.report.pa** to report private alleles and assign individuals to population based on private alleles  
+
+**Version 0.80**  
+**Initial CRAN version**
+
