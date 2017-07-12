@@ -3,7 +3,7 @@ Welcome to the dartR wiki!
 ### Changelog
 
 **Version 0.84**  
-new function gl.ibd to calculate isolation by distance
+new function **```gl.ibd```** to calculate isolation by distance
 
 
 **Version 0.83**  
