@@ -6,7 +6,7 @@ Welcome to the dartR wiki!
 new function **```gl2shp```** Converts a genlight object with coordinates to a ESRI spatial point file (shp)
 
 **Version 0.93**   
-Bug fixes in vignette (no parallel runs on build)
+Bug fixes in vignette (no parallel runs on build) [**New CRAN version**]
 
 **Version 0.91**  
 new function **```gl.report.pa```** Report number of private alleles possessed by an individual of unknown provenance
