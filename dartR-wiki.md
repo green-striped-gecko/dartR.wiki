@@ -2,10 +2,12 @@ Welcome to the dartR wiki!
 
 ### Changelog
 
-**Version 0.94** 
+**Version 0.94**
+ 
 new function **```gl2shp```** Converts a genlight object with coordinates to a ESRI spatial point file (shp)
 
 **Version 0.93** 
+
 Bug fixes in vignette (no parallel runs on build)
 
 **Version 0.91**  
