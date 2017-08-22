@@ -2,6 +2,18 @@ Welcome to the dartR wiki!
 
 ### Changelog
 
+**Version 0.94** 
+new function **```gl2shp```** Converts a genlight object with coordinates to a ESRI spatial point file (shp)
+
+**Version 0.93** 
+Bug fixes in vignette (no parallel runs on build)
+
+**Version 0.91**  
+new function **```gl.report.pa```** Report number of private alleles possessed by an individual of unknown provenance
+new function **```gl.assign```** Assign an individual of unknown provenance to population
+
+
+
 **Version 0.84**  
 new function **```gl.ibd```** to calculate isolation by distance
 
