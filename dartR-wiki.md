@@ -4,7 +4,9 @@ Welcome to the dartR wiki!
 
 **Version 1.0.2**  
 new functions to update loc.metrics
+
 new function **gl.sexlinkage** to identify sex linked markers
+
 Vignette updated
 
 
