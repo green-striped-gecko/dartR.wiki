@@ -9,7 +9,7 @@ new function **gl.sexlinkage** to identify sex linked markers
 Vignette updated
 
 
-**Version 1.0**  - *latest dartR CRAN version.*  
+**Version 1.0**  - **latest dartR CRAN version.**  
  just minor tweaks.
 
 **Version 0.94**  
