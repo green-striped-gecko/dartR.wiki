@@ -8,8 +8,8 @@ new function **gl.sexlinkage** to identify sex linked markers
 Vignette updated
 
 
-**Version 1.0**  
-latest dartR version. just minor tweaks.
+**Version 1.0**  latest dartR CRAN version.
+ just minor tweaks.
 
 **Version 0.94**  
 new function **```gl2shp```** Converts a genlight object with coordinates to a ESRI spatial point file (shp)
