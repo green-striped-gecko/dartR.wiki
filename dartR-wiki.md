@@ -2,12 +2,23 @@ Welcome to the dartR wiki!
 
 ### Changelog
 
+Added a script to output a file suitable for input to TreeMix (gl2treemex)
+
+**Version 1.0.5**
+
+Revised the scripts for fixed difference analysis, to include simulations to estimate the probability of false positives, given the sample sizes in pairwise comparisons.
+
+Added a script to output a file suitable for input to the SDVquartets function of PAUP*
+
+Added functions to drop populations and individuals from a gl object (or keep selected populations). Also for individuals.
+
+Vignette updated
+
 **Version 1.0.2**  
 new functions to update loc.metrics  
 new function **gl.sexlinkage** to identify sex linked markers
 
 Vignette updated
-
 
 **Version 1.0**  - **latest dartR CRAN version.**  
  just minor tweaks.
