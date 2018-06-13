@@ -2,7 +2,7 @@ Welcome to the dartR wiki!
 
 ### Changelog
 
-Added a script to output a file suitable for input to TreeMix (gl2treemex)
+Added a script to output a file suitable for input to TreeMix (gl2treemix)
 
 **Version 1.0.5**
 
