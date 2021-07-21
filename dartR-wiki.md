@@ -2,6 +2,11 @@ Welcome to the dartR wiki!
 
 ### Changelog
 
+**Version 1.9.9.10 (dev_bernd)**
+
+* Added functions to run structure (and clumpp) from within R based on genlight objects
+* gl.map.structure: a spatial structure output is now possible
+
 Added a script to output a file suitable for input to TreeMix (gl2treemix)
 
 **Version 1.0.5**
