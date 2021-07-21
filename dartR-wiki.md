@@ -7,9 +7,11 @@ Welcome to the dartR wiki!
 * Added functions to run structure (and clumpp) from within R based on genlight objects
 * gl.map.structure: a spatial structure output is now possible
 
-Added a script to output a file suitable for input to TreeMix (gl2treemix)
+
 
 **Version 1.0.5**
+
+Added a script to output a file suitable for input to TreeMix (gl2treemix)
 
 Revised the scripts for fixed difference analysis, to include simulations to estimate the probability of false positives, given the sample sizes in pairwise comparisons.
 
