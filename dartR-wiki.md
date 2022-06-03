@@ -4,7 +4,7 @@ Welcome to the dartR wiki!
 
 **Version 2.0.4 (dartR 2.0)**
 
-Lots of new functions. Best to read publication in Methods in Ecology  (Mijango, Gruber, Pacioni, Berry, Georges 2022, in press)
+Lots of new functions. Best to read publication in Methods in Ecology and Evolution (Mijango, Gruber, Pacioni, Berry, Georges 2022, in press)
  
 
 **Version 1.9.9.10 (dev_bernd)**
