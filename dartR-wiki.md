@@ -2,6 +2,11 @@ Welcome to the dartR wiki!
 
 ### Changelog
 
+Version 2.0.4 (dartR 2.0)**
+
+Lots of new functions. Best to read publication in Methods in Ecology  (Mijango, Gruber, Pacioni, Berry, Georges 2022, in press)
+ 
+
 **Version 1.9.9.10 (dev_bernd)**
 
 * Added functions to run structure (and clumpp) from within R based on genlight objects
