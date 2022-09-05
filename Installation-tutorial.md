@@ -1,55 +1,64 @@
-# For MACOS 
+## For WINDOWS
+
+
+## For MACOS 
 
 1. Install Command-Line tools
-In the Terminal app type:
+
+In the **Terminal app** type:
 > xcode-select --install
 
 2. Install homebrew
-In the Terminal app type:
+
+In the **Terminal app** type:
 > ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
 3. Add Homebrew to your PATH
-In the Terminal app type:
+
+In the **Terminal app** type:
 > echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
 > eval "$(/opt/homebrew/bin/brew shellenv)"
 
-3. Install compiler
-In the Terminal app type:
+4. Install compiler
+
+In the **Terminal app** type:
 > brew install gcc
 
-4. Make a symlink from your gcc version to gcc
-In the Terminal app type:
+5. Make a symlink from your gcc version to gcc
+
+In the **Terminal app** type:
 > ln -s gcc-12 gcc
 
-5. Create a makevars file and put the path to libgfortran into FLIBS
-In the R console type 
+6. Create a makevars file and put the path to libgfortran into FLIBS
+
+In the **R console** type: 
 > dir.create('~/.R')
-> write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`",file='~/.R/Makevars',col.names = FALSE,row.names = FALSE,quote = FALSE)
 
-6. Install SNPRelate
-In the R console type:
-> install.packages("SNPRelate")
+and 
 
-7. Install dartR
-In the R console type:
+> write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`", file='~/.R/Makevars',col.names = FALSE,row.names = FALSE,quote = FALSE)
+
+7. Install R package devtools
+
+In the **R console** type:
+> install.packages("devtools")
+
+8. Install SNPRelate
+
+In the **R console** type:
+> library("devtools")
+> install_github("zhengxwen/gdsfmt")
+> install_github("zhengxwen/SNPRelate")
+
+9. Install dartR
+
+In the **R console** type:
 > install.packages("dartR”)
 
-8. Install 
+10. Install all necessary packages for all dartR analyses.
 
+In the **R console** type:
+> gl.install.vanilla.dartR()
 
-dir.create('~/.R')
-write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`",file='~/.R/Makevars',col.names = FALSE,row.names = FALSE,quote = FALSE)
-
-
-install.packages("devtools")
-
-library("devtools")
-install_github("zhengxwen/gdsfmt")
-install_github("zhengxwen/SNPRelate")
-install.packages("dartR")
-library(dartR)
-gl.install.vanilla.dartR()
-
-res <- gl.sim.WF.table()
-res_2 <- gl.sim.WF.run(ref_table = res)
+## For LINUX/UNIX
 
