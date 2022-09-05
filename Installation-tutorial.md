@@ -1,20 +1,17 @@
-For mac
+# For MACOS 
 
 1. Install Command-Line tools
 In the Terminal app type:
 > xcode-select --install
 
-Type ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" You’ll see messages in the Terminal explaining what you need to do to complete the installation process. You can learn more about Homebrew at the Homebrew website.
-
 2. Install homebrew
-Open the Terminal app and type:
+In the Terminal app type:
 > ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
-
-- Run these two commands in your terminal to add Homebrew to your PATH:
-    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-
+3. Add Homebrew to your PATH
+In the Terminal app type:
+> echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
+> eval "$(/opt/homebrew/bin/brew shellenv)"
 
 3. Install compiler
 In the Terminal app type:
@@ -24,29 +21,20 @@ In the Terminal app type:
 In the Terminal app type:
 > ln -s gcc-12 gcc
 
-
 5. Create a makevars file and put the path to libgfortran into FLIBS
 In the R console type 
 > dir.create('~/.R')
 > write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`",file='~/.R/Makevars',col.names = FALSE,row.names = FALSE,quote = FALSE)
 
-
 6. Install SNPRelate
 In the R console type:
 > install.packages("SNPRelate")
+
 7. Install dartR
 In the R console type:
 > install.packages("dartR”)
 
-programs with problems 
-- rgdal
-- dismo
-- snp relate 
-- qvalue
-- terra 
-
-
- M1 Mac server
+8. Install 
 
 
 dir.create('~/.R')
