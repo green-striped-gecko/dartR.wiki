@@ -1,5 +1,14 @@
 ## For WINDOWS
 
+ 1. install Rtools from: https://cran.r-project.org/bin/windows/Rtools/rtools40.html
+ 2. after installation, use the following command in the R console to put the 
+ location of the Rtools make utilities (bash, make, etc) on the PATH:
+ > write('PATH="${RTOOLS40_HOME}\\usr\\bin;${PATH}"', file = "~/.Renviron", append = TRUE)
+ 3. Restart R, and verify that make can be found, which should show the path to
+ your Rtools installation. you can verify this by typing in the console:
+ Sys.which("make")
+ and you should see:
+ "C:\\rtools40\\usr\\bin\\make.exe"
 
 ## For MACOS 
 
