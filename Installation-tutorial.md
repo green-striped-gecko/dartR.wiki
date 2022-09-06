@@ -1,14 +1,43 @@
 ## For WINDOWS
 
- 1. install Rtools from: https://cran.r-project.org/bin/windows/Rtools/rtools40.html
- 2. after installation, use the following command in the R console to put the 
- location of the Rtools make utilities (bash, make, etc) on the PATH:
- > write('PATH="${RTOOLS40_HOME}\\usr\\bin;${PATH}"', file = "~/.Renviron", append = TRUE)
- 3. Restart R, and verify that make can be found, which should show the path to
- your Rtools installation. you can verify this by typing in the console:
- Sys.which("make")
- and you should see:
- "C:\\rtools40\\usr\\bin\\make.exe"
+1. Download and install Rtools from [[here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe)]
+
+2. Put the location of the Rtools make utilities on the PATH:
+In the **R console** type:
+
+> write('PATH="${RTOOLS40_HOME}\\usr\\bin;${PATH}"', file = "~/.Renviron", append = TRUE)
+
+3. Install R package devtools
+In the **R console** type:
+
+> install.packages("devtools")
+
+4. Install R package devtools
+
+In the **R console** type:
+> install.packages("devtools")
+
+5. Install SNPRelate
+
+In the **R console** type:
+> library("devtools")
+
+> install_github("zhengxwen/gdsfmt")
+
+> install_github("zhengxwen/SNPRelate")
+
+6. Install dartR
+
+In the **R console** type:
+> library(dartR)
+
+> install.packages("dartR”)
+
+7. Install all necessary packages for all dartR analyses.
+
+In the **R console** type:
+> gl.install.vanilla.dartR()
+
 
 ## For MACOS 
 
@@ -56,18 +85,19 @@ In the **R console** type:
 
 In the **R console** type:
 > library("devtools")
+
 > install_github("zhengxwen/gdsfmt")
+
 > install_github("zhengxwen/SNPRelate")
 
 9. Install dartR
 
 In the **R console** type:
+> library(dartR)
+
 > install.packages("dartR”)
 
 10. Install all necessary packages for all dartR analyses.
 
 In the **R console** type:
 > gl.install.vanilla.dartR()
-
-## For LINUX/UNIX
-
