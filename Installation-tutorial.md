@@ -24,7 +24,6 @@ In the **R console** type:
 5. Install dartR
 
 In the **R console** type:
-> library(dartR)
 
 > install.packages("dartR")
 
@@ -32,6 +31,7 @@ In the **R console** type:
 
 In the **R console** type:
 > library(dartR)
+
 > gl.install.vanilla.dartR()
 
 ## For MACOS 
