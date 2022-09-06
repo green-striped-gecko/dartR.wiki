@@ -12,32 +12,27 @@ In the **R console** type:
 
 > install.packages("devtools")
 
-4. Install R package devtools
+4. Install SNPRelate
 
 In the **R console** type:
-> install.packages("devtools")
-
-5. Install SNPRelate
-
-In the **R console** type:
-> library("devtools")
+> library(devtools)
 
 > install_github("zhengxwen/gdsfmt")
 
 > install_github("zhengxwen/SNPRelate")
 
-6. Install dartR
+5. Install dartR
 
 In the **R console** type:
 > library(dartR)
 
-> install.packages("dartR”)
+> install.packages("dartR")
 
-7. Install all necessary packages for all dartR analyses.
+6. Install all necessary packages for all dartR analyses.
 
 In the **R console** type:
+> library(dartR)
 > gl.install.vanilla.dartR()
-
 
 ## For MACOS 
 
@@ -55,6 +50,7 @@ In the **Terminal app** type:
 
 In the **Terminal app** type:
 > echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
+
 > eval "$(/opt/homebrew/bin/brew shellenv)"
 
 4. Install compiler
@@ -84,7 +80,7 @@ In the **R console** type:
 8. Install SNPRelate
 
 In the **R console** type:
-> library("devtools")
+> library(devtools)
 
 > install_github("zhengxwen/gdsfmt")
 
@@ -93,11 +89,12 @@ In the **R console** type:
 9. Install dartR
 
 In the **R console** type:
-> library(dartR)
 
-> install.packages("dartR”)
+> install.packages("dartR")
 
 10. Install all necessary packages for all dartR analyses.
 
 In the **R console** type:
+> library(dartR)
+
 > gl.install.vanilla.dartR()
