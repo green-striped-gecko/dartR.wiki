@@ -2,17 +2,12 @@
 
 1. Download and install Rtools from [[here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe)]
 
-2. Put the location of the Rtools make utilities on the PATH:
-In the **R console** type:
-
-> write('PATH="${RTOOLS40_HOME}\\usr\\bin;${PATH}"', file = "~/.Renviron", append = TRUE)
-
-3. Install R package devtools
+2. Install R package devtools
 In the **R console** type:
 
 > install.packages("devtools")
 
-4. Install SNPRelate
+3. Install SNPRelate
 
 In the **R console** type:
 > library(devtools)
@@ -21,13 +16,13 @@ In the **R console** type:
 
 > install_github("zhengxwen/SNPRelate")
 
-5. Install dartR
+4. Install dartR
 
 In the **R console** type:
 
 > install.packages("dartR")
 
-6. Install all necessary packages for all dartR analyses.
+5. Install all necessary packages for all dartR analyses.
 
 In the **R console** type:
 > library(dartR)
