@@ -1,30 +1,26 @@
 ## For WINDOWS
 
-1. Download and install Rtools from [[here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe)]
+1. Download and run the installation wizard of the Rtools from [[here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe)].
 
-2. Install R package devtools
-In the **R console** type:
+2. Install R package devtools by typing in the **R console**:
+```r
+install.packages("devtools")
+```
 
-> install.packages("devtools")
-
-3. Install SNPRelate
-
-In the **R console** type:
+3. Install SNPRelate by typing in the **R console**:
+```r
 > library(devtools)
-
 > install_github("zhengxwen/gdsfmt")
-
 > install_github("zhengxwen/SNPRelate")
 
-4. Install dartR
-
-In the **R console** type:
-
+4. Install dartR by typing in the **R console**:
+```r
 > install.packages("dartR")
 
 5. Install all necessary packages for all dartR analyses.
 
 In the **R console** type:
+```r
 > library(dartR)
 
 > gl.install.vanilla.dartR()
@@ -70,11 +66,13 @@ and
 7. Install R package devtools
 
 In the **R console** type:
+```r
 > install.packages("devtools")
 
 8. Install SNPRelate
 
 In the **R console** type:
+```r
 > library(devtools)
 
 > install_github("zhengxwen/gdsfmt")
@@ -84,12 +82,13 @@ In the **R console** type:
 9. Install dartR
 
 In the **R console** type:
-
+```r
 > install.packages("dartR")
 
 10. Install all necessary packages for all dartR analyses.
 
 In the **R console** type:
+```r
 > library(dartR)
 
 > gl.install.vanilla.dartR()
