@@ -82,23 +82,3 @@ library(dartR)
 gl.install.vanilla.dartR()
 ```
 
-## For LINUX
-
-1. Update the package’s cache by typing in the **Terminal app**:
-```
-sudo apt-get update
-```
-2. Install R by typing in the **Terminal app**:
-
-sudo apt -y install r-base gdebi-core
-
-download rstudio 
-
-sudo gdebi rstudio-1.2.5019-amd64.deb
-
-sudo apt-get install -y r-cran-devtools
-
-sudo apt install -y libgdal-dev
-
-sudo apt install libcurl4-openssl-dev libssl-dev libxml2-dev
-
