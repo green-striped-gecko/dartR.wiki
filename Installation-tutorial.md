@@ -1,6 +1,6 @@
 ## For WINDOWS
 
-1. Download and run the installation wizard of the Rtools from [[here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe)].
+1. Download and open the installation wizard of Rtools from [here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe). Rtools is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
 
 2. Install R package devtools by typing in the **R console**:
 ```r
