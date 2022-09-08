@@ -1,10 +1,82 @@
-#### SIMULATIONS USING SHINY FOR VALUES INPUT
+Simulations in dartR
+
+Overview
+
+Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes and can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and 
+evaluate genetic methods (Hoban et al., 2012). 
+
+We developed a realistic simulation model that can be parameterised with real-life genetic characteristics such as the number, location, allele frequency and the distribution of fitness effects (selection coefficients and dominance) of loci under selection. In the simulation model, recombination is accurately modelled, and it is possible to use real recombination maps as input.
+
+Some of the characteristics of the simulations are:
+- The number of loci, individuals, and populations to be simulated is limited by computing resources.
+- The ratio between effective population size and census population size can be easily controlled.
+- The output of the simulations are genlight objects for each generation or a subset of generations.
+
+The simulations have been rigorously tested, validated and documented (see here). 
+
+Performing simulations
+
+The obvious first step is to have installed R, RStudio and dartR on your computer. Check out installation tutorial for this process here. 
+
+Running the basic simulations involves 
+
+Producing the reference table 
+
+We start the simulations by running the function gl.sim.WF.table which produces a table with values for 8 variables for each locus to be simulated. These variables are:
+
+1. q - initial allele frequency.
+2. h - dominance coefficient.
+3. s - selection coefficient.
+4. c - recombination rate.
+5. loc_bp - chromosome location in base pairs.
+6. loc_cM - chromosome location in centiMorgans.
+7. chr_name - chromosome name.
+8. type - SNP type.
+
+An example of this table is below. 
+
+There are three options in which we can submit the values of the parameters into the function to produce this table.
+
+1. Interactive option 
+If the function is run without any parameter (i.e. using the default values), an interactive window will be displayed in which we can specify the values of the parameters to create the table. When you are finished selecting the variable values, click on the RUN button at the bottom of the window. 
+
+Information about each variable will be displayed if you hover over the variable name. To show further information of the variables in interactive mode, it might be
+#'  necessary to call first: 'library(shinyBS)' for the information to be 
+#'  displayed.
+
+'''r
+library(dartR)
+ref_table <- gl.sim.WF.table()
+'''
+
+The interactive window looks like this:
+
+2. File option
+In this option a CSV file can be used as template to specify the values of the parameters to create the table. 
+This template can be found here or by typing in the R console:
+
+'''r
+system.file('extdata', 'ref_variables.csv', package ='dartR')
+'''
+
+Here is a screenshot of this template.
+
+
+f interactive_vars = FALSE, values for variables can be 
+#' submitted by using the csv file 'ref_variables.csv' which can be found by 
+#' 
+
+> ref_table <- gl.sim.WF.table(file_var="ref_variables.csv",interactive_vars = FALSE)
+
+
+
+The reference table can be further modified as required. 
 
 First producing the reference table which has the information for each locus. 
- Click on the RUN button at the end when finish selecting the variable values
+
  this table can be modified "by hand" by the user if required
 
->r ef_table <- gl.sim.WF.table()
+>ref_table <- gl.sim.WF.table()
 
 Then running the simulations
  
@@ -14,11 +86,7 @@ Click on the RUN button at the end when finish selecting the variable values
 
 >res_sim <- gl.sim.WF.run(ref_table=ref_table)
 
-#### SIMULATIONS USING FILES FOR VALUES INPUT 
 
-Producing the reference table 
-
-> ref_table <- gl.sim.WF.table(file_var="ref_variables.csv",interactive_vars = FALSE)
 
 Running simulations
 
