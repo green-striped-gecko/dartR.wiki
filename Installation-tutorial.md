@@ -1,25 +1,25 @@
 ## For WINDOWS
 
-1. Download and open the installation wizard of Rtools from [here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe). Rtools is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
+1. Download and then open the **Rtools** installer from [here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe). Rtools is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
 
-2. Install R package devtools by typing in the **R console**:
+2. Install the R package **devtools** by typing in the **R console**:
 ```r
 install.packages("devtools")
 ```
 
-3. Install SNPRelate by typing in the **R console**:
+3. Install the R package **SNPRelate** by typing in the **R console**:
 ```r
 library(devtools)
 install_github("zhengxwen/gdsfmt")
 install_github("zhengxwen/SNPRelate")
 ```
 
-4. Install dartR by typing in the **R console**:
+4. Install **dartR** by typing in the **R console**:
 ```r
 install.packages("dartR")
 ```
 
-5. Install all necessary packages for all dartR analyses by typing in the **R console**:
+5. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
 ```r
 library(dartR)
 gl.install.vanilla.dartR()
@@ -27,23 +27,18 @@ gl.install.vanilla.dartR()
 
 ## For MACOS 
 
-1. Install Command-Line tools by typing in the **Terminal app**:
+1. Install **Command-Line tools** by typing in the **Terminal app**:
 ```
 xcode-select --install
 ```
 
-2. Install homebrew by typing in the **Terminal app**:
+2. Install **Homebrew** by typing in the **Terminal app**:
+**Homebrew** is a management system that simplifies the installation of software on macOS and Linux.
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-3. Add Homebrew to your PATH by typing in the **Terminal app**:
-
-==> Next steps:
-- Run these two commands in your terminal to add Homebrew to your PATH:
-    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-
+3. Add **Homebrew** to your PATH. After installing **Homebrew** you will see that the last message is "==> Next steps:". Follow these instructions which should be something similar to:
 ```
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -53,8 +48,8 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 brew install gcc
 ```
-gcc --version
 
+5. Check the version of gcc
 
 5. Make a symlink from your gcc version to GCC by typing in the **Terminal app**:
 ```
@@ -89,21 +84,19 @@ install.packages("dartR")
 library(dartR)
 gl.install.vanilla.dartR()
 ```
-
-Do you want to install from sources the package which needs compilation? (Yes/no/cancel) 
-
 ## For LINUX
 
 1. Install R following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
 
-2. Users who need to compile R packages from source [e.g. package maintainers, or anyone installing packages with install.packages()] should also install the r-base-dev package.
-Installing R packages not provided with Ubuntu first requires tools to compile the packages from source. These tools are installed via the R development package with.
-
+2. Install the `r-base-dev` package to compile R packages from source (those that need compilation of C/C++ or Fortran code).
+```
 sudo apt-get install r-base-dev
+```
 
-3. download rstudio 
-
+3. Download RStudio 
+```
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
+```
 
 4.
 
