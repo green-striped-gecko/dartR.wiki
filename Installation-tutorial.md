@@ -4,7 +4,7 @@
 
 2. Download and install **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
 
-3. Download and then open the **Rtools** installer from [here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe). Rtools is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
+3. Download and install **Rtools** from [here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe). Rtools is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
 
 4. Install the R package **devtools** by typing in the **R console**:
 ```r
@@ -40,31 +40,30 @@ gl.install.vanilla.dartR()
 xcode-select --install
 ```
 
-4. Install **Homebrew** by typing in the **Terminal app**:
-**Homebrew** is a management system that simplifies the installation of software on macOS and Linux.
+4. Install **Homebrew** by typing in the **Terminal app** the code below. **Homebrew** is a management system that simplifies the installation of software on macOS and Linux.
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-5. Add **Homebrew** to your PATH. After installing **Homebrew** you will see that the last message is "==> Next steps:". Follow these instructions which should be something similar to:
+5. Add **Homebrew** to your PATH. After installing **Homebrew** you will see that the last message is "==> Next steps:". Follow these instructions and type them in the **Terminal app**. These instructions should be something similar to:
 ```
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
-6. Install compiler by typing in the **Terminal app**:
+6. Install **GNU Compiler Collection** (GCC) by typing in the **Terminal app**:
 ```
 brew install gcc
 ```
 
-7. Check the version of gcc you have by typing in the **Terminal app**:
+7. Check the version of **GCC** you installed by typing in the **Terminal app**:
 ```
 gcc --version
 ```
 
-8. Make a symlink (a symbolic link that points to another file or folder on your computer) from your gcc version to gcc. Use the version gcc version you checked in the above step and replace it by the X in the below command.    by typing in the **Terminal app**:
+8. Make a **symlink** (a symbolic link that points to another file or folder on your computer) from your GCC version to gcc using the **Terminal app**. Use the GCC version you checked in the above step and replace it by the `X` in the below command.
 ```
-ln -s gcc-13 gcc
+ln -s gcc-X gcc
 ```
 
 9. Create a makevars file and put the path to libgfortran into FLIBS by typing in the **R console**:
