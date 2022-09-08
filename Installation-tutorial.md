@@ -45,7 +45,7 @@ xcode-select --install
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-5. Add **Homebrew** to your PATH. After installing **Homebrew** you will see that the last message is "==> Next steps:". Follow these instructions and type them in the **Terminal app**. These instructions should be something similar to:
+5. Add **Homebrew** to your PATH. After installing **Homebrew** you will see that the last message is "==> Next steps:" which describes further instructions. Follow these instructions and type them in the **Terminal app**. These instructions should be something similar to:
 ```
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
