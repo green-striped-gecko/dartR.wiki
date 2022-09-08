@@ -1,25 +1,29 @@
 ## For WINDOWS
 
-1. Download and then open the **Rtools** installer from [here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe). Rtools is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
+1. Download and install **R** from [here](https://cran.r-project.org/bin/windows/base/).
 
-2. Install the R package **devtools** by typing in the **R console**:
+2. Download and install **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
+
+3. Download and then open the **Rtools** installer from [here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe). Rtools is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
+
+4. Install the R package **devtools** by typing in the **R console**:
 ```r
 install.packages("devtools")
 ```
 
-3. Install the R package **SNPRelate** by typing in the **R console**:
+5. Install the R package **SNPRelate** by typing in the **R console**:
 ```r
 library(devtools)
 install_github("zhengxwen/gdsfmt")
 install_github("zhengxwen/SNPRelate")
 ```
 
-4. Install **dartR** by typing in the **R console**:
+6. Install **dartR** by typing in the **R console**:
 ```r
 install.packages("dartR")
 ```
 
-5. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
+7. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
 ```r
 library(dartR)
 gl.install.vanilla.dartR()
@@ -27,59 +31,66 @@ gl.install.vanilla.dartR()
 
 ## For MACOS 
 
-1. Install **Command-Line tools** by typing in the **Terminal app**:
+1. Download and install **R** from [here](https://cran.r-project.org/bin/macosx/).
+
+2. Download and install **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
+
+3. Install **Command-Line tools** by typing in the **Terminal app**:
 ```
 xcode-select --install
 ```
 
-2. Install **Homebrew** by typing in the **Terminal app**:
+4. Install **Homebrew** by typing in the **Terminal app**:
 **Homebrew** is a management system that simplifies the installation of software on macOS and Linux.
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 
-3. Add **Homebrew** to your PATH. After installing **Homebrew** you will see that the last message is "==> Next steps:". Follow these instructions which should be something similar to:
+5. Add **Homebrew** to your PATH. After installing **Homebrew** you will see that the last message is "==> Next steps:". Follow these instructions which should be something similar to:
 ```
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 
-4. Install compiler by typing in the **Terminal app**:
+6. Install compiler by typing in the **Terminal app**:
 ```
 brew install gcc
 ```
 
-5. Check the version of gcc
+7. Check the version of gcc you have by typing in the **Terminal app**:
+```
+gcc --version
+```
 
-5. Make a symlink from your gcc version to GCC by typing in the **Terminal app**:
+8. Make a symlink (a symbolic link that points to another file or folder on your computer) from your gcc version to gcc. Use the version gcc version you checked in the above step and replace it by the X in the below command.    by typing in the **Terminal app**:
 ```
 ln -s gcc-13 gcc
 ```
 
-6. Create a makevars file and put the path to libgfortran into FLIBS by typing in the **R console**:
+9. Create a makevars file and put the path to libgfortran into FLIBS by typing in the **R console**:
 ```r
 dir.create('~/.R')
 write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`", file='~/.R/Makevars',col.names = FALSE,row.names = FALSE,quote = FALSE)
 ```
 
-7. Install R package devtools by typing in the **R console**:
+10. Install R package devtools by typing in the **R console**:
 ```r
 install.packages("devtools")
 ```
 
-8. Install SNPRelate by typing in the **R console**:
+11. Install SNPRelate by typing in the **R console**:
 ```r
 library(devtools)
 install_github("zhengxwen/gdsfmt")
 install_github("zhengxwen/SNPRelate")
 ```
 
-9. Install dartR by typing in the **R console**:
+12. Install dartR by typing in the **R console**:
 ```r
 install.packages("dartR")
 ```
 
-10. Install all necessary packages for all dartR analyses by typing in the **R console**:
+13. Install all necessary packages for all dartR analyses by typing in the **R console**:
 ```r
 library(dartR)
 gl.install.vanilla.dartR()
