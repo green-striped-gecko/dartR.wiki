@@ -6,7 +6,7 @@
 
 3. Download and install **Rtools** from [here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe). Rtools is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
 
-4. Install the R package **devtools** by typing in the **R console**:
+4. Install the R package **devtools**. Open **RStudio** and type in the **R console**:
 ```r
 install.packages("devtools")
 ```
@@ -66,7 +66,7 @@ gcc --version
 ln -s gcc-X gcc
 ```
 
-9. Create a makevars file and put the path to libgfortran into FLIBS by typing in the **R console**:
+9. Create a makevars file and put the path to libgfortran into FLIBS. Open **RStudio** and type in the **R console**:
 ```r
 dir.create('~/.R')
 write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`", file='~/.R/Makevars',col.names = FALSE,row.names = FALSE,quote = FALSE)
