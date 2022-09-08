@@ -61,7 +61,7 @@ brew install gcc
 gcc --version
 ```
 
-8. Make a **symlink** (a symbolic link that points to another file or folder on your computer) from your GCC version to gcc using the **Terminal app**. Use the GCC version you checked in the previous step and replace it by the `X` in the below command.
+8. Make a **symlink** (a symbolic link that points to another file or folder on your computer) from your GCC version to gcc using the **Terminal app**. Replace the `X` in the code below with the GCC version that you checked in the previous step.
 ```
 ln -s gcc-X gcc
 ```
