@@ -94,7 +94,7 @@ install.packages("dartR")
 library(dartR)
 gl.install.vanilla.dartR()
 ```
-## For LINUX
+## For LINUX (ubuntu-20.04)
 
 1. Download and install **R** following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
 
@@ -105,7 +105,7 @@ gl.install.vanilla.dartR()
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
 ```
 
-3. Install the **r-base-dev** package to compile R packages from source (those that need compilation of C/C++ or Fortran code).
+3. Install the **r-base-dev** package by typing in **Terminal** the code below. This package compiles R packages from source (those that need compilation of C/C++ or Fortran code).
 ```
 sudo apt-get install r-base-dev
 ```
