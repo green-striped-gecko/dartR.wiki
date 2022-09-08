@@ -72,42 +72,45 @@ dir.create('~/.R')
 write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`", file='~/.R/Makevars',col.names = FALSE,row.names = FALSE,quote = FALSE)
 ```
 
-10. Install R package devtools by typing in the **R console**:
+10. Install R package **devtools** by typing in the **R console**:
 ```r
 install.packages("devtools")
 ```
 
-11. Install SNPRelate by typing in the **R console**:
+11. Install **SNPRelate** by typing in the **R console**:
 ```r
 library(devtools)
 install_github("zhengxwen/gdsfmt")
 install_github("zhengxwen/SNPRelate")
 ```
 
-12. Install dartR by typing in the **R console**:
+12. Install **dartR** by typing in the **R console**:
 ```r
 install.packages("dartR")
 ```
 
-13. Install all necessary packages for all dartR analyses by typing in the **R console**:
+13. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
 ```r
 library(dartR)
 gl.install.vanilla.dartR()
 ```
 ## For LINUX
 
-1. Install R following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
+1. Download and install **R** following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
 
-2. Install the `r-base-dev` package to compile R packages from source (those that need compilation of C/C++ or Fortran code).
-```
-sudo apt-get install r-base-dev
-```
+2. Download and install **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
 
-3. Download RStudio 
+3. Install RStudio by typing in **Terminal**:
 ```
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
 ```
 
-4.
+3. Install the **r-base-dev** package to compile R packages from source (those that need compilation of C/C++ or Fortran code).
+```
+sudo apt-get install r-base-dev
+```
 
+4. Install the various packages that are required in Linux by typing in the Terminal:
+```
 sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev gdal-bin proj-bin libgdal-dev libproj-dev
+```
