@@ -56,7 +56,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 brew install gcc
 ```
 
-7. Check the version of **GCC** you installed by typing in the **Terminal app**:
+7. Check the version of **GCC** you installed in the previous step by typing in the **Terminal app**:
 ```
 gcc --version
 ```
