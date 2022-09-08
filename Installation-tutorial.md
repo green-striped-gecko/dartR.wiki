@@ -98,7 +98,7 @@ gl.install.vanilla.dartR()
 
 1. Install R by following [these instructions](https://docs.rstudio.com/resources/install-r/).
 
-3. Install the **r-base-dev** package by typing in **Terminal** the code below. This package compiles R packages from source (those that need compilation of C/C++ or Fortran code).
+3. Install the **r-base-dev** package. Open **Terminal** and type the code below. This package compiles R packages from source (those that need compilation of C/C++ or Fortran code).
 ```
 sudo apt-get install r-base-dev
 ```
