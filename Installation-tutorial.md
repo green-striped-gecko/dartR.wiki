@@ -96,6 +96,8 @@ gl.install.vanilla.dartR()
 ```
 ## For LINUX (ubuntu-20.04)
 
+https://docs.rstudio.com/resources/install-r/
+
 1. Install required dependencies
 ```
 sudo apt-get update
@@ -119,6 +121,9 @@ sudo apt-get install r-base-dev
 ```
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
 ```
+
+export RSTUDIO_WHICH_R='/opt/R/4.1.3/bin/R' 
+
 
 4. Install the various packages that are required in Linux by typing in the Terminal:
 ```
