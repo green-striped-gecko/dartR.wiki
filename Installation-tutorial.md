@@ -38,6 +38,12 @@ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/
 ```
 
 3. Add Homebrew to your PATH by typing in the **Terminal app**:
+
+==> Next steps:
+- Run these two commands in your terminal to add Homebrew to your PATH:
+    echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+
 ```
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -47,10 +53,12 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 ```
 brew install gcc
 ```
+gcc --version
+
 
 5. Make a symlink from your gcc version to GCC by typing in the **Terminal app**:
 ```
-ln -s gcc-12 gcc
+ln -s gcc-13 gcc
 ```
 
 6. Create a makevars file and put the path to libgfortran into FLIBS by typing in the **R console**:
@@ -81,6 +89,9 @@ install.packages("dartR")
 library(dartR)
 gl.install.vanilla.dartR()
 ```
+
+Do you want to install from sources the package which needs compilation? (Yes/no/cancel) 
+
 ## For LINUX
 
 1. Install R following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
@@ -96,4 +107,4 @@ sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb'
 
 4.
 
-sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev 
+sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev gdal-bin proj-bin libgdal-dev libproj-dev
