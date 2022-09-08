@@ -114,3 +114,26 @@ sudo apt-get install r-base-dev
 ```
 sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev gdal-bin proj-bin libgdal-dev libproj-dev
 ```
+
+10. Install R package **devtools** by typing in the **R console**:
+```r
+install.packages("devtools")
+```
+
+11. Install **SNPRelate** by typing in the **R console**:
+```r
+library(devtools)
+install_github("zhengxwen/gdsfmt")
+install_github("zhengxwen/SNPRelate")
+```
+
+12. Install **dartR** by typing in the **R console**:
+```r
+install.packages("dartR")
+```
+
+13. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
+```r
+library(dartR)
+gl.install.vanilla.dartR()
+```
