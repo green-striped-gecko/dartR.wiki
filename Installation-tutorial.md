@@ -77,7 +77,7 @@ write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|li
 install.packages("devtools")
 ```
 
-11. Install **SNPRelate** by typing in the **R console**:
+11. Install the R package **SNPRelate** by typing in the **R console**:
 ```r
 library(devtools)
 install_github("zhengxwen/gdsfmt")
@@ -125,7 +125,7 @@ sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev 
 install.packages("devtools")
 ```
 
-8. Install **SNPRelate** by typing in the **R console**:
+8. Install the R package **SNPRelate** by typing in the **R console**:
 ```r
 library(devtools)
 install_github("zhengxwen/gdsfmt")
