@@ -115,12 +115,12 @@ sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb'
 export RSTUDIO_WHICH_R='/opt/R/4.1.3/bin/R'
 ```
 
-6. Install the various packages that are required in LINUX by typing in the Terminal:
+6. Install the various packages that are required in LINUX by typing in the **Terminal**:
 ```
 sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev gdal-bin proj-bin libgdal-dev libproj-dev
 ```
 
-7. Install R package **devtools** by typing in the **R console**:
+7. Install R package **devtools**. Open **RStudio** and type in the **R console**:
 ```r
 install.packages("devtools")
 ```
