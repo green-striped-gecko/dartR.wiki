@@ -81,4 +81,8 @@ install.packages("dartR")
 library(dartR)
 gl.install.vanilla.dartR()
 ```
+## For LINUX
 
+1. Install R and RStudio following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
+
+2. sudo apt install r-base-dev  
