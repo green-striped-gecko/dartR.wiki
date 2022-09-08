@@ -110,7 +110,7 @@ sudo apt-get install r-base-dev
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
 ```
 
-5. Tell **RStudio** where to find the **R** executable using the below code in **Terminal** specifying the location of the **R** executable that you installed in the first step, for example: 
+5. Tell **RStudio** where to find the **R** executable using the code below in **Terminal** specifying the location of the **R** executable that you installed in the first step, for example: 
 ```
 export RSTUDIO_WHICH_R='/opt/R/4.1.3/bin/R'
 ```
