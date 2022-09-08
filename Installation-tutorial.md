@@ -96,7 +96,23 @@ gl.install.vanilla.dartR()
 ```
 ## For LINUX (ubuntu-20.04)
 
-1. Download and install **R** following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
+Install required dependencies[#](https://docs.rstudio.com/resources/install-r/#install-required-dependencies)
+
+To install the necessary runtime dependencies for R, you will need to enable additional repositories for third-party or source packages by using the following commands:
+
+sudo apt-get update
+
+sudo apt-get install gdebi-core
+
+
+1. Install R by typing in Terminal:
+```
+sudo apt-get update
+sudo apt-get install r-base
+```
+sudo apt-get install gdebi-core
+
+Download and install **R** following 
 
 2. Download **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
 
