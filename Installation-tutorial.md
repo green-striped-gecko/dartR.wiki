@@ -98,7 +98,7 @@ gl.install.vanilla.dartR()
 
 1. Download and install **R** following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
 
-2. Download and install **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
+2. Download **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
 
 3. Install RStudio by typing in **Terminal**:
 ```
