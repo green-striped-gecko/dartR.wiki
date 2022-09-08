@@ -105,7 +105,7 @@ sudo apt-get install r-base-dev
 
 3. Download **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
 
-4. Install **RStudio** using the below code in **Terminal** specifying the location of the file that you downloaded in the previous step, for example: 
+4. Install **RStudio** using the code below in **Terminal** specifying the location of the file that you downloaded in the previous step, for example: 
 ```
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
 ```
