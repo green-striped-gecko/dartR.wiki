@@ -92,4 +92,8 @@ sudo apt-get install r-base-dev
 
 3. download rstudio 
 
-sudo gdebi rstudio-1.2.5019-amd64.deb
+sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
+
+4.
+
+sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev
