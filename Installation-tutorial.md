@@ -96,4 +96,4 @@ sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb'
 
 4.
 
-sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev libharfbuzz-dev libfribidi-dev
+sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev 
