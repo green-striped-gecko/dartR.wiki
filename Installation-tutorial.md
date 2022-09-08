@@ -83,6 +83,13 @@ gl.install.vanilla.dartR()
 ```
 ## For LINUX
 
-1. Install R and RStudio following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
+1. Install R following [this tutorial ](https://docs.rstudio.com/resources/install-r/).
 
-2. sudo apt install r-base-dev  
+2. Users who need to compile R packages from source [e.g. package maintainers, or anyone installing packages with install.packages()] should also install the r-base-dev package.
+Installing R packages not provided with Ubuntu first requires tools to compile the packages from source. These tools are installed via the R development package with.
+
+sudo apt-get install r-base-dev
+
+3. download rstudio 
+
+sudo gdebi rstudio-1.2.5019-amd64.deb
