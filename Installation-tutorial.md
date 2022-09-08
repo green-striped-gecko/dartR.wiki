@@ -98,48 +98,46 @@ gl.install.vanilla.dartR()
 
 1. Install R by following [these instructions](https://docs.rstudio.com/resources/install-r/).
 
-3. Install the **r-base-dev** package. Open **Terminal** and type the code below. This package compiles R packages from source (those that need compilation of C/C++ or Fortran code).
+2. Install the **r-base-dev** package. Open **Terminal** and type the code below. This package compiles R packages from source (those that need compilation of C/C++ or Fortran code).
 ```
 sudo apt-get install r-base-dev
 ```
 
-2. Download **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
+3. Download **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
 
-3. Install **RStudio** using the below code in **Terminal** specifying the location of the file that you downloaded in the previous step, for example: 
+4. Install **RStudio** using the below code in **Terminal** specifying the location of the file that you downloaded in the previous step, for example: 
 ```
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
 ```
 
-3. Install **RStudio** using the below code in **Terminal** specifying the location of the file that you downloaded in the previous step, for example: 
-
-3. Tell **RStudio** where to find the **R** executable using the below code in **Terminal** specifying the location of the **R** executable that you installed in the first step, for example: 
+5. Tell **RStudio** where to find the **R** executable using the below code in **Terminal** specifying the location of the **R** executable that you installed in the first step, for example: 
 ```
 export RSTUDIO_WHICH_R='/opt/R/4.1.3/bin/R'
 ```
 
-4. Install the various packages that are required in LINUX by typing in the Terminal:
+6. Install the various packages that are required in LINUX by typing in the Terminal:
 ```
 sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev gdal-bin proj-bin libgdal-dev libproj-dev
 ```
 
-5. Install R package **devtools** by typing in the **R console**:
+7. Install R package **devtools** by typing in the **R console**:
 ```r
 install.packages("devtools")
 ```
 
-6. Install **SNPRelate** by typing in the **R console**:
+8. Install **SNPRelate** by typing in the **R console**:
 ```r
 library(devtools)
 install_github("zhengxwen/gdsfmt")
 install_github("zhengxwen/SNPRelate")
 ```
 
-7. Install **dartR** by typing in the **R console**:
+9. Install **dartR** by typing in the **R console**:
 ```r
 install.packages("dartR")
 ```
 
-8. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
+10. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
 ```r
 library(dartR)
 gl.install.vanilla.dartR()
