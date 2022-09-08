@@ -35,7 +35,7 @@ gl.install.vanilla.dartR()
 
 2. Download and install **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
 
-3. Install **Command-Line tools** by typing in the **Terminal app**:
+3. Install **Command-Line tools**. Open the **Terminal app** and type:
 ```
 xcode-select --install
 ```
