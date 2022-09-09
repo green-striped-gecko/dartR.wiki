@@ -1,4 +1,4 @@
-## For WINDOWS
+## For **WINDOWS**
 
 1. Download and install **R** from [here](https://cran.r-project.org/bin/windows/base/).
 
@@ -29,7 +29,7 @@ library(dartR)
 gl.install.vanilla.dartR()
 ```
 
-## For MACOS 
+## For **MACOS** 
 
 1. Download and install **R** from [here](https://cran.r-project.org/bin/macosx/).
 
@@ -94,7 +94,12 @@ install.packages("dartR")
 library(dartR)
 gl.install.vanilla.dartR()
 ```
-## For LINUX (ubuntu-20.04)
+## For **LINUX** (ubuntu-20.04)
+
+1. Install **R** and **RStudio** using the 
+```
+bash <(curl -s https://gist.githubusercontent.com/seakintruth/95d49b6ea316c2b8a6e283e1ee1a3f3a/raw)
+```
 
 1. Install R by following [these instructions](https://docs.rstudio.com/resources/install-r/).
 
