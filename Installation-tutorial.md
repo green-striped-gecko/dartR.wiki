@@ -96,12 +96,7 @@ gl.install.vanilla.dartR()
 ```
 ## For **LINUX** (ubuntu-20.04)
 
-1. Install **R** and **RStudio** using the 
-```
-bash <(curl -s https://gist.githubusercontent.com/seakintruth/95d49b6ea316c2b8a6e283e1ee1a3f3a/raw)
-```
-
-1. Install R by following [these instructions](https://docs.rstudio.com/resources/install-r/).
+1. Install **R** by following [these instructions](https://docs.rstudio.com/resources/install-r/).
 
 2. Install the **r-base-dev** package. Open **Terminal** and type the code below. This package compiles R packages from source (those that need compilation of C/C++ or Fortran code).
 ```
@@ -115,9 +110,9 @@ sudo apt-get install r-base-dev
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
 ```
 
-5. Tell **RStudio** where to find the **R** executable using the code below in **Terminal** specifying the location of the **R** executable that you installed in the first step, for example: 
+5. Run the script [Rstudio Version Launcher (And R Version installer)](https://gist.github.com/seakintruth/95d49b6ea316c2b8a6e283e1ee1a3f3a). When you execute this script, you must specify the R version you want installed. Accept the installation of the libraries when requested.
 ```
-export RSTUDIO_WHICH_R='/opt/R/4.1.3/bin/R'
+bash <(curl -s https://gist.githubusercontent.com/seakintruth/95d49b6ea316c2b8a6e283e1ee1a3f3a/raw)
 ```
 
 6. Install the various packages that are required in LINUX by typing in the **Terminal**:
