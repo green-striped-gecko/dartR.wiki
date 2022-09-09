@@ -1,22 +1,22 @@
-# Simulations in **`dartR`**
+# Simulations in **dartR**
 
 ## Overview
 
 Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods [(Hoban et al., 2012)](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)
 
-We developed in `dartR` a realistic simulation model that can be parameterised with real-life genetic characteristics such as the number, location, allele frequency and the distribution of fitness effects (selection coefficients and dominance) of loci under selection. In the simulation model, recombination is accurately modelled, and it is possible to use real recombination maps as input.
+We developed in **dartR** a realistic simulation model that can be parameterised with real-life genetic characteristics such as the number, location, allele frequency and the distribution of fitness effects (selection coefficients and dominance) of loci under selection. In the simulation model, recombination is accurately modelled, and it is possible to use real recombination maps as input.
 
 Some of the main characteristics of the simulation model are:
 
 - The number of loci, individuals, and populations to be simulated are only limited by computing resources.
 - The ratio between effective population size and census population size can be easily controlled.
-- The output of the simulations are genlight objects for each generation or a subset of generations, which can be analysed seamlessly with several other dartR functions.
+- The output of the simulations are genlight objects for each generation or a subset of generations, which can be analysed seamlessly with several other **dartR** functions.
 
 The simulation model has been rigorously tested, validated and documented (see here).
 
 ## Performing simulations
 
-The obvious first step is to have installed R, RStudio and dartR on your computer. Check out our installation tutorial for this process [here](https://github.com/green-striped-gecko/dartR/wiki/Installation-tutorial).
+The obvious first step is to have installed **R**, **RStudio** and **dartR** on your computer. Check out our installation tutorial for this process [here](https://github.com/green-striped-gecko/dartR/wiki/Installation-tutorial).
 
 Running the basic simulations involves two steps:
 
@@ -27,14 +27,14 @@ Running the basic simulations involves two steps:
 
 We use the function `gl.sim.WF.table()` to produce the reference table. This table contains the 8 following variables for each of the loci to be simulated:
 
-- q - initial allele frequency.
-- h - dominance coefficient.
-- s - selection coefficient.
-- c - recombination rate.
-- loc_bp - chromosome location in base pairs.
-- loc_cM - chromosome location in centiMorgans.
-- chr_name - chromosome name.
-- type - SNP type.
+- **q** - initial allele frequency.
+- **h** - dominance coefficient.
+- **s** - selection coefficient.
+- **c** - recombination rate.
+- **loc_bp** - chromosome location in base pairs.
+- **loc_cM** - chromosome location in centiMorgans.
+- **chr_name** - chromosome name.
+- **type** - SNP type.
 
 An example of this table is below.
 
@@ -58,56 +58,64 @@ The interactive window looks like this.
 
 ![ref_table_interactive](https://user-images.githubusercontent.com/30304127/189260208-fb3188b7-09d3-4c70-8a54-4222e4caf640.png)
 
-2. File option
+**2. CSV File option**
 
-In this option a CSV file can be used as template to specify the values of the parameters to produce the reference table. The name of this template is "ref_variables.csv".
+In this option a CSV file can be used as template to specify the values of the parameters to produce the reference table. The name of this template is `ref_variables.csv`.
 
-This template can be downloaded from here or you can locate the file included with dartR by typing in the R console:
-
+This template can be downloaded from here or you can locate the file included with **dartR** by typing in the R console:
+```r
 system.file('extdata', 'ref_variables.csv', package ='dartR')
-
-Here is a screenshot of this template.
+```
 
 The values of the variables can be modified using the third column (“value”) of this file. To make things easier, this file should be located in your working directory.
 
-In this option, we use the function parameter "file_var" to specify that we are using the file "ref_variables.csv" as input and turn off the interactive window by using interactive_vars = FALSE.
-
+In this option, we use the function parameter `file_var` to specify that we are using the file `ref_variables.csv` as input and turn off the interactive window by using `interactive_vars = FALSE`.
+```r
 ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", interactive_vars = FALSE)
+```
+
+**3. CSV File and parameters within the function option**
+
+In this option we use the CSV file `ref_variables.csv` and we can specify the value of any number of simulation variables within the function. For example, in the code below, we specify that we are using the file `ref_variables.csv` as input, turn off the interactive window and that we are going to simulate 20 loci with deleterious alleles. 
+
+```r
+ref_table <- gl.sim.WF.table(file_var="ref_variables.csv", interactive_vars = FALSE, loci_deleterious = 20)
+```
 
 The reference table can be modified "by hand" by the user if required.
 
-3. File and parameters within the function option
+## Running the actual simulations
 
-In this option we can use the CSV file "ref_variables.csv" and specifying the value of any number of variables within the function. For example, in the code below we specify that we are using the file "ref_variables.csv" as input, turn off the interactive window and simulating 20 loci with deleterious alleles. 
+We use the function `gl.sim.WF.run()` to run the simulations.
 
-ref_table <- gl.sim.WF.table(file_var="ref_variables.csv", interactive_vars = FALSE, loci_deleterious = 20)
+Similar to the function `gl.sim.WF.table()`, we can submit the values of the parameters into the function in three different ways. 
 
-Running the actual simulations
+Take into account that the simulations will take a little bit longer the first time you use the function `gl.sim.WF.run()` because C++ routines must be built. 
 
-We use the function gl.sim.WF.run() to run the simulations.
+**1. Interactive option**
 
-Similar to the functionn gl.sim.WF.table(), we can submit the values of the parameters into the function in three different ways. 
-
-Take into account that the simulations will take a little bit longer the first time you use the function gl.sim.WF.run() because C++ routines must be built. 
-
-1.  Interactive option
-
-We first specify the variable in which we store the output of the function gl.sim.WF.table() using the parameter "ref_table". An interactive window will be displayed if we use the default value (interactive_vars = TRUE). In this window, we can spcify the value of the parameters to run the simulations. When you are finished selecting the variable values, click on the RUN button at the bottom of the window. 
-
+We first specify the variable in which we stored the output of the function `gl.sim.WF.table()` using the parameter `ref_table`. An interactive window will be displayed if we use the default value (interactive_vars = TRUE). In this window, we can specify the value of the parameters to run the simulations. When you are finished selecting the variable values, click on the RUN button at the bottom of the window. 
+```r
 res_sim <- gl.sim.WF.run(ref_table=ref_table)
+```
 
-2. File option
+**2. CSV File option**
 
-In this option we used the CSV file "sim_variables.csv" to specify the values of the variables. This template can be downloaded from here or you can locate the file included with dartR by typing in the R console:
-
+In this option we used the CSV file `sim_variables.csv` to specify the values of the simulation variables. This template can be downloaded from here or you can locate the file included with **dartR** by typing in the R console:
+```r
 system.file('extdata', 'sim_variables.csv', package ='dartR')
+```
 
 The values of the variables can be modified using the third column (“value”) of this file. To make things easier, this file should be located in your working directory.
 
-In this option, we use the function parameter "file_var" to specify that we are using the file "sim_variables.csv" as input and turn off the interactive window by using interactive_vars = FALSE.
-
+In this option, we use the function parameter `file_var` to specify that we are using the file `sim_variables.csv` as input and turn off the interactive window by using `interactive_vars = FALSE`.
+```r
 res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, interactive_vars = FALSE)
+```
 
+That's it!!!
+
+The output of the simulations are genlight objects which you can analise right away with several of **dartR** functions. 
 
 
 Running simulations Simulations with dispersal The simulation with the default values, simulates populations with a ratio of effective population size (Ne) / census population size (Nc) equal to 1. This ratio can be modified by the user using the variable variance_offspring_phase2
