@@ -40,7 +40,6 @@ An example of this table is below.
 
 <img width="490" alt="ref_table" src="https://user-images.githubusercontent.com/30304127/189259841-6946b2fa-f7df-4fc0-a7d1-6adde0a48fda.png">
 
-
 There are three options in which we can submit the values of the parameters into the function to produce this reference table.
 
 **1. Interactive option**
