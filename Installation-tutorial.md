@@ -110,7 +110,7 @@ sudo apt-get install r-base-dev
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
 ```
 
-5. Run the script [Rstudio Version Launcher (And R Version installer)](https://gist.github.com/seakintruth/95d49b6ea316c2b8a6e283e1ee1a3f3a). When you execute this script, you must specify the R version you want installed. Accept the installation of the libraries when requested.
+5. Run the script [RStudio Version Launcher (And R Version installer)](https://gist.github.com/seakintruth/95d49b6ea316c2b8a6e283e1ee1a3f3a) by typing in **Terminal** the code below. When you execute this script, you must specify the R version you want installed. Accept the installation of the libraries when requested. When the installation is finished type `x` to exit the RStudio Launcher.
 ```
 bash <(curl -s https://gist.githubusercontent.com/seakintruth/95d49b6ea316c2b8a6e283e1ee1a3f3a/raw)
 ```
