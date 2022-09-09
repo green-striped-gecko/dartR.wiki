@@ -1,6 +1,6 @@
-## Simulations in **`dartR`**
+# Simulations in **`dartR`**
 
-### Overview
+## Overview
 
 Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods [(Hoban et al., 2012)](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)
 
@@ -14,7 +14,7 @@ Some of the main characteristics of the simulation model are:
 
 The simulation model has been rigorously tested, validated and documented (see here).
 
-### Performing simulations
+## Performing simulations
 
 The obvious first step is to have installed R, RStudio and dartR on your computer. Check out our installation tutorial for this process [here](https://github.com/green-striped-gecko/dartR/wiki/Installation-tutorial).
 
@@ -23,7 +23,7 @@ Running the basic simulations involves two steps:
 1. Producing a reference table with values for 8 variables for each loci to be simulated using the function `gl.sim.WF.table()`.
 2. Running the actual simulation using the function `gl.sim.WF.run()`. 
 
-### Producing the reference table
+## Producing the reference table
 
 We use the function `gl.sim.WF.table()` to produce the reference table. This table contains the 8 following variables for each of the loci to be simulated:
 
@@ -40,19 +40,24 @@ An example of this table is below.
 
 <img width="490" alt="ref_table" src="https://user-images.githubusercontent.com/30304127/189259841-6946b2fa-f7df-4fc0-a7d1-6adde0a48fda.png">
 
+
 There are three options in which we can submit the values of the parameters into the function to produce this reference table.
 
-1. Interactive option
+**1. Interactive option**
 
 If the function is run without any parameter (i.e. using the default values), an interactive window will be displayed in which we can specify the values of the parameters to create the table. When you are finished selecting the variable values, click on the RUN button at the bottom of the window.
 
 Information about each variable will be displayed if you hover over the variable name. Note that it might be necessary to call first: 'library(shinyBS)' for the information to be displayed.
 
+```r
 library(dartR)
 library(shinyBS) 
 ref_table <- gl.sim.WF.table()
+```
 
-The interactive window looks like this:
+The interactive window looks like this.
+
+![ref_table_interactive](https://user-images.githubusercontent.com/30304127/189260208-fb3188b7-09d3-4c70-8a54-4222e4caf640.png)
 
 2. File option
 
