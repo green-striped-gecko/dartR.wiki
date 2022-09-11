@@ -68,30 +68,41 @@ gcc --version
 ln -s gcc-X gcc
 ```
 
-9. Create a makevars file and put the path to libgfortran into FLIBS. Open **RStudio** and type in the **R console**:
-```r
-dir.create('~/.R')
-write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`", file='~/.R/Makevars',col.names = FALSE,row.names = FALSE,quote = FALSE)
+9. Install **GDAL** via brew. **GDAL** is a translator library for raster and vector geospatial data.
+```
+brew install gdal --HEAD
+brew install gdal
 ```
 
-10. Install R package **devtools** by typing in the **R console**:
+10. Create a makevars file and put the path to libgfortran into FLIBS. Open **RStudio** and type in the **R console**:
+```r
+dir.create('~/.R')
+write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`", file='~/.R/Makevars', col.names = FALSE, row.names = FALSE, quote = FALSE)
+```
+
+11. Install R package **devtools** by typing in the **R console** the command below. If installation was successful you should see that the last message is `DONE (devtools)`.
 ```r
 install.packages("devtools")
 ```
 
-11. Install the R package **SNPRelate** by typing in the **R console**:
+12. If you get the error: **'tar: Failed to set default locale'**. Type the command below in the **R console** and then restart your **RStudio** session. Find more information [here](http://cran.r-project.org/bin/macosx/RMacOSX-FAQ.html#Internationalization-of-the-R_002eapp)
+```r
+system('defaults write org.R-project.R force.LANG en_US.UTF-8')
+```
+
+13. Install the R package **SNPRelate** by typing in the **R console**. If installation was successful you should see that the last message is `DONE (gdsfmt)` and `DONE (SNPRelate)`.
 ```r
 library(devtools)
 install_github("zhengxwen/gdsfmt")
 install_github("zhengxwen/SNPRelate")
 ```
 
-12. Install **dartR** by typing in the **R console**:
+14. Install **dartR** by typing the command below in the **R console**. If you are prompted if you want to install from source type: Yes. If installation was successful you should see that the last message is `DONE (dartR)`.
 ```r
 install.packages("dartR")
 ```
 
-13. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
+15. Install all necessary packages for all **dartR** analyses by typing the commands in the **R console**. If you are prompted if you want to install from source type: Yes.
 ```r
 library(dartR)
 gl.install.vanilla.dartR()
