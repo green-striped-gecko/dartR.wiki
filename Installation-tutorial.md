@@ -99,7 +99,7 @@ gl.install.vanilla.dartR()
 
 **We are done!!!**
 
-## For **LINUX** (ubuntu-20.04)
+## For **LINUX** (Ubuntu 20.04)
 
 1. Install **R** by following [these instructions](https://docs.rstudio.com/resources/install-r/).
 
