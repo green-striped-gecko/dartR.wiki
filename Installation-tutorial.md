@@ -120,7 +120,7 @@ sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev 
 sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
 ```
 
-6. Indicate where **RStudio** should search for the **R** executable. Locate the **R** executable first, then use the environment variable `RSTUDIO_WHICH_R` to specify the executable location and add it to the profile file. Enter the following command in **Terminal** after updating the location of your specific R executable. Note that `~` is a shortcut to the current user's home directory. 
+6. Indicate where **RStudio** should search for the **R** executable. Locate the **R** executable first, then use the environment variable `RSTUDIO_WHICH_R` to specify the executable location and add it to the profile file (the shell script file that gets executed after login). Enter the following command in **Terminal** after updating the location of your specific R executable. Note that `~` is a shortcut to the current user's home directory. 
 ```
 echo 'export RSTUDIO_WHICH_R=/opt/R/4.1.3/bin/R' >> ~/.profile
 ```
