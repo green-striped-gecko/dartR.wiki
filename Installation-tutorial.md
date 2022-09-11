@@ -29,6 +29,8 @@ library(dartR)
 gl.install.vanilla.dartR()
 ```
 
+**We are done!!!**
+
 ## For **MACOS** 
 
 1. Download and install **R** from [here](https://cran.r-project.org/bin/macosx/).
@@ -94,6 +96,9 @@ install.packages("dartR")
 library(dartR)
 gl.install.vanilla.dartR()
 ```
+
+**We are done!!!**
+
 ## For **LINUX** (ubuntu-20.04)
 
 1. Install **R** by following [these instructions](https://docs.rstudio.com/resources/install-r/).
@@ -103,42 +108,54 @@ gl.install.vanilla.dartR()
 sudo apt-get install r-base-dev
 ```
 
-3. Download **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
-
-4. Install **RStudio** using the code below in **Terminal** specifying the location of the file that you downloaded in the previous step, for example: 
-```
-sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
-```
-
-5. Run the script [RStudio Version Launcher (And R Version installer)](https://gist.github.com/seakintruth/95d49b6ea316c2b8a6e283e1ee1a3f3a) by typing in **Terminal** the code below. When you execute this script, you must specify the R version you want installed. Accept the installation of the libraries when requested. When the installation is finished type `x` to exit the RStudio Launcher.
-```
-bash <(curl -s https://gist.githubusercontent.com/seakintruth/95d49b6ea316c2b8a6e283e1ee1a3f3a/raw)
-```
-
-6. Install the various packages that are required in LINUX by typing in the **Terminal**:
+3. Install the various packages that are required in LINUX by typing in **Terminal**:
 ```
 sudo apt install libcurl4-openssl-dev libssl-dev libfontconfig1-dev libxml2-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev gdal-bin proj-bin libgdal-dev libproj-dev libgmp3-dev jags
 ```
 
-7. Install R package **devtools**. Open **RStudio** and type in the **R console**:
+4. Download **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
+
+5. Install **RStudio** using the code below in **Terminal** specifying the location of the file that you downloaded in the previous step, for example: 
+```
+sudo gdebi '/home/vdiuser/Downloads/rstudio-2022.07.1-554-amd64.deb' 
+```
+
+6. Let **RStudio** know where to find the **R** executable by adding the environment variable `RSTUDIO_WHICH_R` to the profile file. Type the below command in **Terminal**. Note that `~` is a shortcut for the current user’s home directory.
+```
+echo 'export RSTUDIO_WHICH_R=/opt/R/4.1.3/bin/R' >> ~/.profile
+```
+
+7. Source the **profile** file to update the change from the previous step. Type in **Terminal**:
+```
+source ~/.profile
+```
+
+8. Open **RStudio** by typing in **Terminal** (not from the desktop Applications menu):
+```
+rstudio
+```
+
+9. Install R package **devtools**. In the **R console** of **RStudio** type:
 ```r
 install.packages("devtools")
 ```
 
-8. Install the R package **SNPRelate** by typing in the **R console**:
+10. Install the R package **SNPRelate** by typing in the **R console**:
 ```r
 library(devtools)
 install_github("zhengxwen/gdsfmt")
 install_github("zhengxwen/SNPRelate")
 ```
 
-9. Install **dartR** by typing in the **R console**:
+11. Install **dartR** by typing in the **R console**:
 ```r
 install.packages("dartR")
 ```
 
-10. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
+12. Install all necessary packages for all **dartR** analyses by typing in the **R console**:
 ```r
 library(dartR)
 gl.install.vanilla.dartR()
 ```
+
+**We are done!!!**
