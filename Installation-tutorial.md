@@ -74,7 +74,7 @@ brew install gdal --HEAD
 brew install gdal
 ```
 
-10. Open **RStudio**. If you get warning messages such as **Setting LC_CTYPE failed, using "C"** or the error: **tar: Failed to set default locale**. Type the command below in the **R console** and then restart your **RStudio** session. Find more information [here](http://cran.r-project.org/bin/macosx/RMacOSX-FAQ.html#Internationalization-of-the-R_002eapp)
+10. Open **RStudio**. If you get warning messages such as **Setting LC_CTYPE failed, using "C"** or the error: **tar: Failed to set default locale**. Type the command below in the **R console** and then restart your **RStudio** session. Find more information [here](http://cran.r-project.org/bin/macosx/RMacOSX-FAQ.html#Internationalization-of-the-R_002eapp).
 ```r
 system('defaults write org.R-project.R force.LANG en_US.UTF-8')
 ```
