@@ -97,7 +97,7 @@ install_github("zhengxwen/gdsfmt")
 install_github("zhengxwen/SNPRelate")
 ```
 
-14. Install **dartR** by typing the command below in the **R console**. If you are prompted if you want to install from source type: Yes. If installation was successful you should see that the last message is `DONE (dartR)`.
+14. Install **dartR** by typing the command below in the **R console**. If you are prompted if you want to install from source type: **Yes**. If installation was successful you should see that the last message is `DONE (dartR)`.
 ```r
 install.packages("dartR")
 ```
