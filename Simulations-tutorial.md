@@ -4,15 +4,8 @@
 
 Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods [(Hoban et al., 2012)](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)
 
-We developed in **dartR** functions to simulate _in silico_ the five evolutionary forces, namely: natural selection, genetic drift, mutation, gene flow and recombination. These simulations follow the  g   simulation model that can be parameterised with real-life genetic characteristics such as the number, location, allele frequency and the distribution of fitness effects (selection coefficients and dominance) of loci under selection. In the simulation model, recombination is accurately modelled, and it is possible to use real recombination maps as input.
-
-The defining characteristic of the Wright–Fisher process is forward time, nonoverlapping, discrete generations with random genetic drift modeled
-
-Generations are not overlapping (i.e., parents and offspring do not coexist).
-Title of input box is the variable's name as used in documentation, tutorials and code of simulations.
-Population size remain constant across generations, i.e., in each generation the entire population is replaced by sampling the same number of offspring as there were parents in the previous generation.
-
-Simulations can have 2 phases (phase 1 and phase 2). Variable values are constant across generations in each phase but variable values can be different in each phase. The default is to run just phase 2, select phase1 to run it
+We developed in dartR functions to simulate in silico the five evolutionary forces, namely: natural selection, genetic drift, mutation, gene flow and recombination. These simulations are based on the Wright–Fisher model i.e. 
+generations are not overlapping (i.e., parents and offspring do not coexist), population size remain constant across generations and mating is random. The simulation model can be customised by using close to 100 different parameters.
 
 Some of the main characteristics of the simulation model are:
 
@@ -54,7 +47,7 @@ There are three options in which we can submit the values of the parameters into
 
 If the function is run without any parameter (i.e. using the default values), an interactive window will be displayed in which we can specify the values of the parameters to produce the reference table. When you are finished selecting the parameters values, click on the RUN button at the bottom of the window.
 
-Information about each parameter will be displayed if you hover over the variable name. Note that it might be necessary to call first: 'library(shinyBS)' for the information to be displayed.
+Information about each parameter will be displayed if you hover over the variable name. Note that it might be necessary to call first: 'library(shinyBS)' for the information to be displayed. The title of input box is the variable's name as used in documentation, tutorials and code of simulations.
 
 ```r
 library(dartR)
@@ -96,8 +89,6 @@ The reference table can be modified "by hand" by the user if required.
 
 We use the function `gl.sim.WF.run()` to run the simulations and use the output of the function `gl.sim.WF.table()` to specify the 8 variables for each locus.
 
-
-
 Similar to the function `gl.sim.WF.table()`, we can submit the values of the parameters into the function in three different ways. 
 
 Take into account that the simulations will take a little bit longer the first time you use the function `gl.sim.WF.run()` because C++ routines must be compiled. 
@@ -135,6 +126,7 @@ That's it!!!
 
 The output of the simulations are genlight objects which you can analise right away with several of **dartR** functions. 
 
+Although population remain constant across generations, simulations can have 2 phases (phase 1 and phase 2). Variable values are constant across generations in each phase but parameter values can be different in each phase. The default is to run just phase 2, select phase1 to run it. 
 
 Running simulations Simulations with dispersal The simulation with the default values, simulates populations with a ratio of effective population size (Ne) / census population size (Nc) equal to 1. This ratio can be modified by the user using the variable variance_offspring_phase2
 
