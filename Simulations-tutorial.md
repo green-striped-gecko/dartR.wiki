@@ -4,7 +4,15 @@
 
 Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods [(Hoban et al., 2012)](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)
 
-We developed in **dartR** a realistic simulation model that can be parameterised with real-life genetic characteristics such as the number, location, allele frequency and the distribution of fitness effects (selection coefficients and dominance) of loci under selection. In the simulation model, recombination is accurately modelled, and it is possible to use real recombination maps as input.
+We developed in **dartR** functions to simulate _in silico_ the five evolutionary forces, namely: natural selection, genetic drift, mutation, gene flow and recombination. These simulations follow the  g   simulation model that can be parameterised with real-life genetic characteristics such as the number, location, allele frequency and the distribution of fitness effects (selection coefficients and dominance) of loci under selection. In the simulation model, recombination is accurately modelled, and it is possible to use real recombination maps as input.
+
+The defining characteristic of the Wright–Fisher process is forward time, nonoverlapping, discrete generations with random genetic drift modeled
+
+Generations are not overlapping (i.e., parents and offspring do not coexist).
+Title of input box is the variable's name as used in documentation, tutorials and code of simulations.
+Population size remain constant across generations, i.e., in each generation the entire population is replaced by sampling the same number of offspring as there were parents in the previous generation.
+
+Simulations can have 2 phases (phase 1 and phase 2). Variable values are constant across generations in each phase but variable values can be different in each phase. The default is to run just phase 2, select phase1 to run it
 
 Some of the main characteristics of the simulation model are:
 
@@ -44,9 +52,9 @@ There are three options in which we can submit the values of the parameters into
 
 **1. Interactive option**
 
-If the function is run without any parameter (i.e. using the default values), an interactive window will be displayed in which we can specify the values of the parameters to create the table. When you are finished selecting the variable values, click on the RUN button at the bottom of the window.
+If the function is run without any parameter (i.e. using the default values), an interactive window will be displayed in which we can specify the values of the parameters to produce the reference table. When you are finished selecting the parameters values, click on the RUN button at the bottom of the window.
 
-Information about each variable will be displayed if you hover over the variable name. Note that it might be necessary to call first: 'library(shinyBS)' for the information to be displayed.
+Information about each parameter will be displayed if you hover over the variable name. Note that it might be necessary to call first: 'library(shinyBS)' for the information to be displayed.
 
 ```r
 library(dartR)
@@ -76,7 +84,7 @@ ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", interactive_vars = 
 
 **3. CSV File and parameters within the function option**
 
-In this option we use the CSV file `ref_variables.csv` and we can specify the value of any number of simulation variables within the function. For example, in the code below, we specify that we are using the file `ref_variables.csv` as input, turn off the interactive window and that we are going to simulate 20 loci with deleterious alleles. 
+In this option we use the CSV file `ref_variables.csv` and we can specify the value of any number of simulation paraemeters within the function. For example, in the code below, we specify that we are using the file `ref_variables.csv` as input, turn off the interactive window and that we are going to simulate 20 loci with deleterious alleles. 
 
 ```r
 ref_table <- gl.sim.WF.table(file_var="ref_variables.csv", interactive_vars = FALSE, loci_deleterious = 20)
@@ -86,15 +94,17 @@ The reference table can be modified "by hand" by the user if required.
 
 ## Running the actual simulations
 
-We use the function `gl.sim.WF.run()` to run the simulations.
+We use the function `gl.sim.WF.run()` to run the simulations and use the output of the function `gl.sim.WF.table()` to specify the 8 variables for each locus.
+
+
 
 Similar to the function `gl.sim.WF.table()`, we can submit the values of the parameters into the function in three different ways. 
 
-Take into account that the simulations will take a little bit longer the first time you use the function `gl.sim.WF.run()` because C++ routines must be built. 
+Take into account that the simulations will take a little bit longer the first time you use the function `gl.sim.WF.run()` because C++ routines must be compiled. 
 
 **1. Interactive option**
 
-We first specify the variable in which we stored the output of the function `gl.sim.WF.table()` using the parameter `ref_table`. An interactive window will be displayed if we use the default value (interactive_vars = TRUE). In this window, we can specify the value of the parameters to run the simulations. When you are finished selecting the variable values, click on the RUN button at the bottom of the window. 
+We first specify the variable in which we stored the output of the function `gl.sim.WF.table()` using the parameter `ref_table`. An interactive window will be displayed if we use the default value (interactive_vars = TRUE). In this window, we can specify the value of the parameters to run the simulations. When you are finished selecting the parameter values, click on the RUN button at the bottom of the window. 
 ```r
 res_sim <- gl.sim.WF.run(ref_table=ref_table)
 ```
@@ -108,9 +118,17 @@ system.file('extdata', 'sim_variables.csv', package ='dartR')
 
 The values of the variables can be modified using the third column (“value”) of this file. To make things easier, this file should be located in your working directory.
 
-In this option, we use the function parameter `file_var` to specify that we are using the file `sim_variables.csv` as input and turn off the interactive window by using `interactive_vars = FALSE`.
+In this option, we use the function parameter `file_var` to specify that we are using the file `sim_variables.csv` as input, turn off the interactive window by using `interactive_vars = FALSE` and the parameter `ref_table` to indicate where we store the output of the function `gl.sim.WF.table()`.
 ```r
 res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, interactive_vars = FALSE)
+```
+
+**3. CSV File and parameters within the function option**
+
+In this option we use the CSV file `sim_variables.csv` and we can specify the value of any number of simulation parameters within the function. For example, in the code below, we specify that we are using the file `sim_variables.csv` as input, turn off the interactive window and that we are going to simulate 2 populations. 
+
+```r
+res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", interactive_vars = FALSE, number_pops_phase2 = 2)
 ```
 
 That's it!!!
