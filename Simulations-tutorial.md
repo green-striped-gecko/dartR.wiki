@@ -1,16 +1,16 @@
-# Simulations in **dartR**
+# Simulations in `dartR`
 
 ## Overview
 
-Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods ([Hoban et al., 2012](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)).
+Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods, see [Hoban et al., 2012](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf) for more examples.
 
-We developed in dartR functions to simulate _in silico_ the five evolutionary forces, namely: natural selection, genetic drift, mutation, gene flow and recombination. These simulations are based on the Wright–Fisher model i.e. 
-generations are not overlapping (i.e., parents and offspring do not coexist), population size remain constant across generations and mating is random. 
+We developed in `dartR` functions to simulate _in silico_ the five evolutionary forces, namely: **natural selection, genetic drift, mutation, gene flow and recombination**. These simulations follow the **Wright–Fisher model** i.e. 
+generations are not overlapping (parents and offspring do not coexist), population size remains constant across generations and mating is random. 
 
 The simulation model can be customised by using close to 100 different parameters. These simulation parameters can be specified using three different options: 
-- Using an interactive window created using `Shiny` (a web application framework for R).
-- Using a CSV file template. 
-- Using a combination of the CSV file and parameters within the function. 
+1. Using an interactive window created using `Shiny` (a web application framework for R).
+2. Using a CSV file template. 
+3. Using a combination of the CSV file and parameters within the function. 
 
 Description of the simulation parameters are included in the CSV file and will be displayed in the interactive window by hovering over the parameter name. The same parameter names are used in the documentation, tutorials and in the actual code of the simulation model. 
 
@@ -129,7 +129,7 @@ In this option we use the CSV file `sim_variables.csv` as template, however valu
 res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, interactive_vars = FALSE, number_pops_phase2 = 2)
 ```
 
-That's it!!!
+**That's it!!!**
 
 The output of the simulations are genlight objects which you can analise right away with several of **dartR** functions. 
 
