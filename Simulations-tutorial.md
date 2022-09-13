@@ -148,7 +148,7 @@ res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, 
 
 This function writes a CSV file called "dispersal_table.csv" which contains the dispersal variables for each pair of populations to be used as input for the function gl.sim.WF.run. The values of the variables can be modified using the columns "transfer_each_gen" and "number_transfers of this file.
 
-![dispersal_fig](https://user-images.githubusercontent.com/30304127/189896121-a5bf8213-9e01-4d70-b83e-1b4844e3532e.png)
+![dispersal_fig](https://user-images.githubusercontent.com/30304127/189896727-2fdff56b-e129-4760-a1f3-b13b037b828d.png)
 
 Running simulations Simulations with dispersal The simulation with the default values, simulates populations with a ratio of effective population size (Ne) / census population size (Nc) equal to 1. This ratio can be modified by the user using the variable variance_offspring_phase2
 
