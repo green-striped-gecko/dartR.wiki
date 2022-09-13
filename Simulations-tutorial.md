@@ -62,9 +62,9 @@ library(shinyBS)
 ref_table <- gl.sim.WF.table()
 ```
 
-The interactive window looks like this.
+The interactive window of the function `gl.sim.WF.table()` looks like this.
 
-![ref_table_interactive](https://user-images.githubusercontent.com/30304127/189260208-fb3188b7-09d3-4c70-8a54-4222e4caf640.png)
+![ref_table](https://user-images.githubusercontent.com/30304127/189902988-d3d7eae4-5c6d-4523-b52c-95a4a442009f.png)
 
 **2. CSV file option**
 
@@ -106,6 +106,11 @@ We first specify the variable in which we stored the output of the function `gl.
 ```r
 res_sim <- gl.sim.WF.run(ref_table = ref_table)
 ```
+
+The interactive window of the function `gl.sim.WF.run()` looks like this.
+
+![sim_function](https://user-images.githubusercontent.com/30304127/189903461-a63c482d-cd97-42a4-859f-457e05ca2368.png)
+
 
 **2. CSV File option**
 
