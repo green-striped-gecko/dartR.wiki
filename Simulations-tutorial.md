@@ -84,7 +84,7 @@ ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", interactive_vars = 
 
 **3. CSV file and parameters within the function option**
 
-In this option we use the CSV file `ref_variables.csv` and we can specify the value of any number of simulation parameters within the function. For example, in the code below, we specify that we are using the file `ref_variables.csv` as input, turn off the interactive window and that we are going to simulate 20 loci with deleterious alleles. 
+In this option we use the CSV file `ref_variables.csv` as template, however value parameters can be specified within the function which will overwrite the values used in the CSV file. For example, in the code below, we specify that we are using the file `ref_variables.csv` as input, turn off the interactive window and that we are going to simulate 20 loci with deleterious alleles. 
 
 ```r
 ref_table <- gl.sim.WF.table(file_var="ref_variables.csv", interactive_vars = FALSE, loci_deleterious = 20)
@@ -104,7 +104,7 @@ Take into account that the simulations will take a little bit longer the first t
 
 We first specify the variable in which we stored the output of the function `gl.sim.WF.table()` using the parameter `ref_table`. An interactive window will be displayed if we use the default value (interactive_vars = TRUE). In this window, we can specify the value of the parameters to run the simulations. When you are finished selecting the parameter values, click on the RUN button at the bottom of the window. 
 ```r
-res_sim <- gl.sim.WF.run(ref_table=ref_table)
+res_sim <- gl.sim.WF.run(ref_table = ref_table)
 ```
 
 **2. CSV File option**
@@ -123,10 +123,10 @@ res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, 
 
 **3. CSV File and parameters within the function option**
 
-In this option we use the CSV file `sim_variables.csv` and we can specify the value of any number of simulation parameters within the function. For example, in the code below, we specify that we are using the file `sim_variables.csv` as input, turn off the interactive window and that we are going to simulate 2 populations. 
+In this option we use the CSV file `sim_variables.csv` as template, however value parameters can be specified within the function which will overwrite the values used in the CSV file. For example, in the code below, we specify that we are using the file `sim_variables.csv` as input, turn off the interactive window and that we are going to simulate 2 populations. 
 
 ```r
-res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", interactive_vars = FALSE, number_pops_phase2 = 2)
+res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, interactive_vars = FALSE, number_pops_phase2 = 2)
 ```
 
 That's it!!!
@@ -135,9 +135,21 @@ The output of the simulations are genlight objects which you can analise right a
 
 ## Simulations with two phases
 
-Although in the simulations population size remain constant across generations, simulations can have 2 phases (phase 1 and phase 2). Simulation parameter values are constant across generations in each phase but parameter values can be different in each phase. Parameters that can be specified for each phase end either with the words `phase1` or `phase2`.
+Although in the simulations population size remain constant across generations, simulations can have 2 phases (phase 1 and phase 2). Simulation parameter values are constant across generations in each phase but parameter values can be different in each phase. Parameters that can be specified for each phase end either with the words `phase1` or `phase2`. The default is to run just phase 2. To include phase 1 in the simulations, select `Phase 1` in the interactive window or set to `TRUE` the value column of the parameter `phase1` if the CSV file is used as input. Alternatively, use the parameter `phase1 = TRUE` within the function in combination with the CSV file, as shown below. 
 
-The default is to run just phase 2, select phase1 to run it. 
+```r
+library(dartR)
+library(shinyBS) 
+ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", interactive_vars = FALSE)
+res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, interactive_vars = FALSE, phase1 = TRUE)
+```
+
+## Simulations with gene flow (dispersal)
+
+This function writes a CSV file called "dispersal_table.csv" which contains the dispersal variables for each pair of populations to be used as input for the function gl.sim.WF.run. The values of the variables can be modified using the columns "transfer_each_gen" and "number_transfers of this file.
+
+![dispersal_fig](https://user-images.githubusercontent.com/30304127/189894556-92136c7e-fc19-43d4-a38e-173bbcba41d1.png)
+
 
 Running simulations Simulations with dispersal The simulation with the default values, simulates populations with a ratio of effective population size (Ne) / census population size (Nc) equal to 1. This ratio can be modified by the user using the variable variance_offspring_phase2
 
