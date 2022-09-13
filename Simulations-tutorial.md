@@ -4,8 +4,15 @@
 
 Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods [(Hoban et al., 2012)](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)
 
-We developed in dartR functions to simulate in silico the five evolutionary forces, namely: natural selection, genetic drift, mutation, gene flow and recombination. These simulations are based on the Wright–Fisher model i.e. 
-generations are not overlapping (i.e., parents and offspring do not coexist), population size remain constant across generations and mating is random. The simulation model can be customised by using close to 100 different parameters.
+We developed in dartR functions to simulate _in silico_ the five evolutionary forces, namely: natural selection, genetic drift, mutation, gene flow and recombination. These simulations are based on the Wright–Fisher model i.e. 
+generations are not overlapping (i.e., parents and offspring do not coexist), population size remain constant across generations and mating is random. 
+
+The simulation model can be customised by using close to 100 different parameters. These simulation parameters can be specified using three different options: 
+- Using an interactive window created using `Shiny` (a web application framework for R).
+- Using a CSV file template. 
+- Using a combination of the CSV file and parameters within the function. 
+
+Description of the simulation parameters are included in the CSV file and will be displayed in the interactive window by hovering over the parameter name. The same parameter names are used in the documentation, tutorials and in the actual code of the simulation model. 
 
 Some of the main characteristics of the simulation model are:
 
@@ -47,7 +54,7 @@ There are three options in which we can submit the values of the parameters into
 
 If the function is run without any parameter (i.e. using the default values), an interactive window will be displayed in which we can specify the values of the parameters to produce the reference table. When you are finished selecting the parameters values, click on the RUN button at the bottom of the window.
 
-Information about each parameter will be displayed if you hover over the variable name. Note that it might be necessary to call first: 'library(shinyBS)' for the information to be displayed. The title of input box is the variable's name as used in documentation, tutorials and code of simulations.
+Information about each parameter will be displayed if you hover over the variable name. Note that it might be necessary to call first: 'library(shinyBS)' for the information to be displayed.
 
 ```r
 library(dartR)
@@ -59,7 +66,7 @@ The interactive window looks like this.
 
 ![ref_table_interactive](https://user-images.githubusercontent.com/30304127/189260208-fb3188b7-09d3-4c70-8a54-4222e4caf640.png)
 
-**2. CSV File option**
+**2. CSV file option**
 
 In this option a CSV file can be used as template to specify the values of the parameters to produce the reference table. The name of this template is `ref_variables.csv`.
 
@@ -75,9 +82,9 @@ In this option, we use the function parameter `file_var` to specify that we are 
 ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", interactive_vars = FALSE)
 ```
 
-**3. CSV File and parameters within the function option**
+**3. CSV file and parameters within the function option**
 
-In this option we use the CSV file `ref_variables.csv` and we can specify the value of any number of simulation paraemeters within the function. For example, in the code below, we specify that we are using the file `ref_variables.csv` as input, turn off the interactive window and that we are going to simulate 20 loci with deleterious alleles. 
+In this option we use the CSV file `ref_variables.csv` and we can specify the value of any number of simulation parameters within the function. For example, in the code below, we specify that we are using the file `ref_variables.csv` as input, turn off the interactive window and that we are going to simulate 20 loci with deleterious alleles. 
 
 ```r
 ref_table <- gl.sim.WF.table(file_var="ref_variables.csv", interactive_vars = FALSE, loci_deleterious = 20)
@@ -91,7 +98,7 @@ We use the function `gl.sim.WF.run()` to run the simulations and use the output 
 
 Similar to the function `gl.sim.WF.table()`, we can submit the values of the parameters into the function in three different ways. 
 
-Take into account that the simulations will take a little bit longer the first time you use the function `gl.sim.WF.run()` because C++ routines must be compiled. 
+Take into account that the simulations will take a little bit longer the first time you use the function `gl.sim.WF.run()` because C++ functions must be compiled. 
 
 **1. Interactive option**
 
@@ -126,7 +133,11 @@ That's it!!!
 
 The output of the simulations are genlight objects which you can analise right away with several of **dartR** functions. 
 
-Although population remain constant across generations, simulations can have 2 phases (phase 1 and phase 2). Variable values are constant across generations in each phase but parameter values can be different in each phase. The default is to run just phase 2, select phase1 to run it. 
+## Simulations with two phases
+
+Although in the simulations population size remain constant across generations, simulations can have 2 phases (phase 1 and phase 2). Simulation parameter values are constant across generations in each phase but parameter values can be different in each phase. Parameters that can be specified for each phase end either with the words `phase1` or `phase2`.
+
+The default is to run just phase 2, select phase1 to run it. 
 
 Running simulations Simulations with dispersal The simulation with the default values, simulates populations with a ratio of effective population size (Ne) / census population size (Nc) equal to 1. This ratio can be modified by the user using the variable variance_offspring_phase2
 
