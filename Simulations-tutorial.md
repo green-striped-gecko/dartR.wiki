@@ -2,7 +2,7 @@
 
 ## Overview
 
-Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods [(Hoban et al., 2012)](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)
+Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods ([Hoban et al., 2012)](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)).
 
 We developed in dartR functions to simulate _in silico_ the five evolutionary forces, namely: natural selection, genetic drift, mutation, gene flow and recombination. These simulations are based on the Wright–Fisher model i.e. 
 generations are not overlapping (i.e., parents and offspring do not coexist), population size remain constant across generations and mating is random. 
@@ -70,7 +70,7 @@ The interactive window looks like this.
 
 In this option a CSV file can be used as template to specify the values of the parameters to produce the reference table. The name of this template is `ref_variables.csv`.
 
-This template can be downloaded from here or you can locate the file included with **dartR** by typing in the R console:
+This template can be downloaded from [here](https://github.com/green-striped-gecko/dartR/files/9556883/ref_variables.csv) or you can locate the file included with **dartR** by typing in the R console:
 ```r
 system.file('extdata', 'ref_variables.csv', package ='dartR')
 ```
