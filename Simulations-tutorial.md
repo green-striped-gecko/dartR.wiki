@@ -28,7 +28,7 @@ The obvious first step is to have installed **R**, **RStudio** and **dartR** on 
 
 Running the basic simulations involves two steps:
 
-1. Producing a reference table with values for 8 variables for each loci to be simulated using the function `gl.sim.WF.table()`.
+1. Producing a reference table with values for 8 variables for each of the loci to be simulated using the function `gl.sim.WF.table()`.
 2. Running the actual simulation using the function `gl.sim.WF.run()`. 
 
 ## Producing the reference table
@@ -54,7 +54,7 @@ There are three options in which we can submit the values of the parameters into
 
 If the function is run without any parameter (i.e. using the default values), an interactive window will be displayed in which we can specify the values of the parameters to produce the reference table. When you are finished selecting the parameters values, click on the RUN button at the bottom of the window.
 
-Information about each parameter will be displayed if you hover over the variable name. Note that it might be necessary to call first: 'library(shinyBS)' for the information to be displayed.
+Information about each parameter will be displayed if you hover over the variable name. Note that it might be necessary to call first `library(shinyBS)` for the information to be displayed.
 
 ```r
 library(dartR)
@@ -75,7 +75,7 @@ This template can be downloaded from [here](https://github.com/green-striped-gec
 system.file('extdata', 'ref_variables.csv', package ='dartR')
 ```
 
-The values of the variables can be modified using the third column (“value”) of this file. To make things easier, this file should be located in your working directory.
+The values of the parameters can be modified using the third column (“value”) of this file. To make things easier, this file should be located in your working directory.
 
 In this option, we use the function parameter `file_var` to specify that we are using the file `ref_variables.csv` as input and turn off the interactive window by using `interactive_vars = FALSE`.
 ```r
@@ -90,7 +90,7 @@ In this option we use the CSV file `ref_variables.csv` as template, however valu
 ref_table <- gl.sim.WF.table(file_var="ref_variables.csv", interactive_vars = FALSE, loci_deleterious = 20)
 ```
 
-The reference table can be modified "by hand" by the user if required.
+The reference table can be modified "by hand" if required.
 
 ## Running the actual simulations
 
