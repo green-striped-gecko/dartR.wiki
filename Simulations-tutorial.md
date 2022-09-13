@@ -2,7 +2,7 @@
 
 ## Overview
 
-Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods ([Hoban et al., 2012)](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)).
+Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods ([Hoban et al., 2012](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf)).
 
 We developed in dartR functions to simulate _in silico_ the five evolutionary forces, namely: natural selection, genetic drift, mutation, gene flow and recombination. These simulations are based on the Wright–Fisher model i.e. 
 generations are not overlapping (i.e., parents and offspring do not coexist), population size remain constant across generations and mating is random. 
@@ -109,7 +109,7 @@ res_sim <- gl.sim.WF.run(ref_table = ref_table)
 
 **2. CSV File option**
 
-In this option we used the CSV file `sim_variables.csv` to specify the values of the simulation variables. This template can be downloaded from here or you can locate the file included with **dartR** by typing in the R console:
+In this option we used the CSV file `sim_variables.csv` to specify the values of the simulation variables. This template can be downloaded from [here](https://github.com/green-striped-gecko/dartR/files/9556901/sim_variables.csv) or you can locate the file included with **dartR** by typing in the R console:
 ```r
 system.file('extdata', 'sim_variables.csv', package ='dartR')
 ```
