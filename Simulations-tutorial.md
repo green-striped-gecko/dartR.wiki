@@ -213,7 +213,7 @@ Once that the CSV file is produced, you can specify the values of the parameters
 
 To specify that we want to use this CSV file as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. 
 
-For example, in the code below, we will simulate four populations (`number_pops_phase2`) with 50 individuals each (`population_size_phase2`). Note that the values for the parameter `population_size_phase2` must be quoted an separated by a space. 
+For example, in the code below, we will simulate four populations (`number_pops_phase2`) with 50 individuals each (`population_size_phase2`). Note that the values for the parameter `population_size_phase2` must be quoted, separated by a space and have the same . 
 
 ```r
 ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", 
