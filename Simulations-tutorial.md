@@ -4,7 +4,7 @@
 
 Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods, see [Hoban et al., 2012](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf) for more examples.
 
-We developed in `dartR` user-friendly functions to simulate _in silico_ the five evolutionary forces, namely: **natural selection, genetic drift, mutation, gene flow and recombination**. These simulations follow the **Wright–Fisher model** i.e. generations are forward in time and are not overlapping (parents and offspring do not coexist), population size is constant (in each generation the entire population is replaced by sampling the same number of offspring as there were parents in the previous generation), mating is random, all individuals reproduce and sex ratio is equal to one. 
+We developed in `dartR` user-friendly functions to simulate _in silico_ the five evolutionary forces, namely: **natural selection, genetic drift, mutation, gene flow and recombination**. These simulations follow the **Wright–Fisher model** i.e. generations are forward in time, discrete (birth, reproduction and death is simultaneous for all individuals and synchronous among all individuals), and not overlapping (parents and offspring do not coexist), population size is constant (in each generation the entire population is replaced by sampling the same number of offspring as there were parents in the previous generation), mating is random within populations, all individuals reproduce and sex ratio is equal to one. 
 
 The simulation model can be customised by using close to 100 different parameters. These simulation parameters can be specified using three different options: 
 1. Using an interactive window created using `Shiny` (a web application framework for R).
@@ -226,6 +226,10 @@ res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv",
 ```
 ## Simulating Genetic Drift
 
-In the simulations, genetic drift (the effect resulting from sampling alleles from generation to generation in finite populations) is an emergence behavior of the simulations. Emergence can be defined as that system behavior that can emerge from the agents behavior and from their environment instead of being imposed by equations or rules ([Grimm et al., 2020](http://eprints.bournemouth.ac.uk/33918/1/7.pdf)).
+Genetic drift is the effect, or the tendency to reduce genetic diversity and increase allelic fixation over time, resulting from sampling alleles from generation to generation in finite populations. Genetic drift is an emergence behavior of the simulations. Emergence can be defined as that system behavior that can emerge from the agents behavior and from their environment instead of being imposed by equations or rules ([Grimm et al., 2020](http://eprints.bournemouth.ac.uk/33918/1/7.pdf)).
+
+The effects of genetic drift depend on `effective population size` (_Ne_) and not on the actual or census population size (_Nc_). The smaller _Ne_ is, the stronger the effects of genetic drift.
+
+The simulation with the default values, simulates populations with a ratio Ne/Nc = 1 (see "Validation" section below). This ratio can be modified by the user using the parameter `variance_offspring` (see "Calibration" section below). 
 
 
