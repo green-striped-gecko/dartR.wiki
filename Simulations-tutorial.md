@@ -78,7 +78,8 @@ The values of the parameters can be modified using the third column (“value”
 
 In this option, we use the function parameter `file_var` to specify that we are using the file `ref_variables.csv` as input and turn off the interactive window by using `interactive_vars = FALSE`.
 ```r
-ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", interactive_vars = FALSE)
+ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", 
+                             interactive_vars = FALSE)
 ```
 
 **3. CSV file and parameters within the function option**
@@ -86,7 +87,9 @@ ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", interactive_vars = 
 In this option we use the CSV file `ref_variables.csv` as template, however value parameters can be specified within the function which will overwrite the values used in the CSV file. For example, in the code below, we specify that we are using the file `ref_variables.csv` as input, turn off the interactive window and that we are going to simulate 20 loci with deleterious alleles. 
 
 ```r
-ref_table <- gl.sim.WF.table(file_var="ref_variables.csv", interactive_vars = FALSE, loci_deleterious = 20)
+ref_table <- gl.sim.WF.table(file_var="ref_variables.csv", 
+                             interactive_vars = FALSE, 
+                             loci_deleterious = 20)
 ```
 
 The reference table can be modified "by hand" if required.
@@ -121,7 +124,9 @@ The values of the variables can be modified using the third column (“value”)
 
 In this option, we use the function parameter `file_var` to specify that we are using the file `sim_variables.csv` as input, turn off the interactive window by using `interactive_vars = FALSE` and the parameter `ref_table` to indicate where we store the output of the function `gl.sim.WF.table()`.
 ```r
-res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, interactive_vars = FALSE)
+res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", 
+                         ref_table = ref_table, 
+                         interactive_vars = FALSE)
 ```
 
 **3. CSV File and parameters within the function option**
@@ -129,7 +134,10 @@ res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, 
 In this option we use the CSV file `sim_variables.csv` as template, however value parameters can be specified within the function which will overwrite the values used in the CSV file. For example, in the code below, we specify that we are using the file `sim_variables.csv` as input, turn off the interactive window and that we are going to simulate 2 populations. 
 
 ```r
-res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, interactive_vars = FALSE, number_pops_phase2 = 2)
+res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", 
+                         ref_table = ref_table, 
+                         interactive_vars = FALSE, 
+                         number_pops_phase2 = 2)
 ```
 
 **That's it!!!**
@@ -143,33 +151,59 @@ Although in the simulations population size remain constant across generations, 
 ```r
 library(dartR)
 library(shinyBS) 
-ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", interactive_vars = FALSE)
-res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, interactive_vars = FALSE, phase1 = TRUE)
+ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", 
+                             interactive_vars = FALSE)
+res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", 
+                         ref_table = ref_table, 
+                         interactive_vars = FALSE,
+                         phase1 = TRUE)
 ```
 
 ## Simulating gene flow (dispersal)
 
-In the basic simulations, dispersal is symmetric, constant and equal. These parameters can be customised using the function `gl.sim.create_dispersal` (see more below). Dispersing individuals are sampled at random and the sex of the dispersing individual is alternated every time a dispersal event occurs. If two or more individuals are exchanged the same generation, half are males and half females. 
+In the basic simulations, dispersal is symmetric, constant and equal. These parameters can be customised using the function `gl.sim.create_dispersal()` (see subtitle "Customising gene flow" below). Dispersing individuals are sampled at random and the sex of the dispersing individual is alternated every time a dispersal event occurs. If two or more individuals are exchanged the same generation, half are males and half females. 
 
 Dispersal is controlled by three parameters:
 1. `number_transfers` determines the number of dispersing individuals in each dispersal event. 
 2. `transfer_each_gen` determines the interval of number of generations in which a dispersal event occurs.
 3. `dispersal_type` determines the type of dispersal. 
 
-Dispersal is modeled in three different ways which The `dispersal_type` parameter accepts either of three values see  image below):
-1. circle
-2. all_connected
-3. line
+Dispersal is modeled in three different ways which can be specified using the `dispersal_type` (see image below):
+1. `circle`
+2. `all_connected`
+3. `line`
 
 ![dispersal_fig](https://user-images.githubusercontent.com/30304127/189896727-2fdff56b-e129-4760-a1f3-b13b037b828d.png)
 
+As you might remember, the simulations can have two phases (the default is using just phase 2) and some parameters values can be different in each phase. To identify the parameters for phase 1, parameter names end with the words `phase1` and for phase 2 end with `phase2`. For example, if you want to change the dispersal type for phase 1, you would use the parameter `dispersal_type_phase1` and for phase 2 you would use the parameter `dispersal_type_phase2`.
 
+Below is an example in which we specify that we want 2 individuals to disperse every 2 generations. Note that we didn't specify the type of dispersal, in this case the simulations will use the default value (i.e. `all_connected`).
 
-This function produces a CSV file (`dispersal_table.csv`) which contains the dispersal parameters values for each pair of populations. This CSV file is to be used as input for the function `gl.sim.WF.run()`.
+```r
+ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", 
+                             interactive_vars = FALSE)
+res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", 
+                         ref_table = ref_table, 
+                         interactive_vars = FALSE,
+                         number_transfers_phase2 = 2, 
+                         transfer_each_gen_phase2 = 2)
+```
 
+**Customising gene flow**
 
-This function writes a CSV file called "dispersal_table.csv" which contains the dispersal variables for each pair of populations to be used as input for the function gl.sim.WF.run. The values of the variables can be modified using the columns `transfer_each_gen` and `number_transfers` of this file.
+To further customise gene flow, we can use the function `gl.sim.create_dispersal()`. This function produces a CSV file (`dispersal_table.csv`) which contains the dispersal parameters values for each pair of populations. This CSV file is to be used as input for the function `gl.sim.WF.run()`. 
 
+```r
+gl.sim.create_dispersal(number_pops=10,
+                        dispersal_type = "all_connected",
+                        number_transfers = 1,
+                        transfer_each_gen = 1,
+                        outpath = getwd() )
+```
+
+```r
+
+```
 
 
 Running simulations Simulations with dispersal The simulation with the default values, simulates populations with a ratio of effective population size (Ne) / census population size (Nc) equal to 1. This ratio can be modified by the user using the variable variance_offspring_phase2
