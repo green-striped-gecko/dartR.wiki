@@ -205,14 +205,23 @@ gl.sim.create_dispersal(number_pops = 4,
                         outpath = getwd() )
 ```
 
-The default name for this file is `dispersal_table.csv`, but you can change it using the parameter `outfile`. If you open this CSV file in Excel, it looks like this:
+The default name for this file is `dispersal_table.csv`, but you can change its name using the parameter `outfile`. If you open this CSV file in Excel, it looks like this:
 
 <img width="298" alt="image" src="https://user-images.githubusercontent.com/30304127/190125544-be3fd566-a7dd-42e2-a4cd-bb96cabb17e9.png">
 
+Once that the CSV file is produced, you can specify the values of the parameters `number_transfers` and `transfer_each_gen` for each population pair by opening the CSV file using Excel for example.
 
-Once that the CSV file is 
+To use this CSV file as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. In the example below:
 
 ```r
+ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", 
+                             interactive_vars = FALSE)
+res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", 
+                         ref_table = ref_table, 
+                         interactive_vars = FALSE,
+                         number_pops_phase2 = 4,
+                         population_size_phase2 = "50 50 50 50",
+                         file_dispersal = "dispersal_table.csv" )
 
 ```
 
