@@ -159,7 +159,7 @@ res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv",
                          phase1 = TRUE)
 ```
 
-## Simulating gene flow (dispersal)
+## Simulating Gene Flow (dispersal)
 
 In the basic simulations, dispersal is symmetric, constant and equal. These parameters can be customised using the function `gl.sim.create_dispersal()` (see subtitle "Customising gene flow" below). Dispersing individuals are sampled at random and the sex of the dispersing individual is alternated every time a dispersal event occurs. If two or more individuals are exchanged the same generation, half are males and half females. 
 
@@ -211,9 +211,7 @@ The default name for this file is `dispersal_table.csv`, but you can change its 
 
 Once that the CSV file is produced, you can specify the values of the parameters `number_transfers` and `transfer_each_gen` for each population pair by opening the CSV file using Excel for example.
 
-To specify that we want to use this CSV file as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. 
-
-For example, in the code below, we will simulate four populations (`number_pops_phase2`) with 50 individuals each (`population_size_phase2`). Note that the values for the parameter `population_size_phase2` must be quoted, separated by a space and have the same . 
+For example, in the code below, we will simulate four populations (`number_pops_phase2`) with 50 individuals each (`population_size_phase2`). Note that the values for the parameter `population_size_phase2` must be quoted, separated by a space and have the same number of values as there are populations to simulate. Finally, to specify that we want to use the CSV file `dispersal_table.csv` as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. 
 
 ```r
 ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", 
@@ -226,4 +224,8 @@ res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv",
                          file_dispersal = "dispersal_table.csv" )
 
 ```
+## Simulating Genetic Drift
+
+In the simulations, genetic drift (the effect resulting from sampling alleles from generation to generation in finite populations) is an emergence behavior of the simulations. Emergence can be defined as that system behavior that can emerge from the agents behavior and from their environment instead of being imposed by equations or rules ([Grimm et al., 2020](http://eprints.bournemouth.ac.uk/33918/1/7.pdf)).
+
 
