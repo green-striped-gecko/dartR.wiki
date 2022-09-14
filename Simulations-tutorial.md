@@ -111,7 +111,7 @@ res_sim <- gl.sim.WF.run(ref_table = ref_table)
 
 The interactive window of the function `gl.sim.WF.run()` looks like this.
 
-![sim_function](https://user-images.githubusercontent.com/30304127/189903461-a63c482d-cd97-42a4-859f-457e05ca2368.png)
+
 
 **2. CSV File option**
 
@@ -173,6 +173,7 @@ Dispersal is modeled in three different ways which can be specified using the `d
 2. `all_connected`
 3. `line`
 
+In the figure below, blue circles represent populations and green lines represent gene flow between populations. 
 ![dispersal_fig](https://user-images.githubusercontent.com/30304127/189896727-2fdff56b-e129-4760-a1f3-b13b037b828d.png)
 
 As you might remember, the simulations can have two phases (the default is using just phase 2) and some parameters values can be different in each phase. To identify the parameters for phase 1, parameter names end with the words `phase1` and for phase 2 end with `phase2`. For example, if you want to change the dispersal type for phase 1, you would use the parameter `dispersal_type_phase1` and for phase 2 you would use the parameter `dispersal_type_phase2`.
@@ -189,17 +190,25 @@ res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv",
                          transfer_each_gen_phase2 = 2)
 ```
 
-**Customising gene flow**
+**Customising dispersal**
 
-To further customise gene flow, we can use the function `gl.sim.create_dispersal()`. This function produces a CSV file (`dispersal_table.csv`) which contains the dispersal parameters values for each pair of populations. This CSV file is to be used as input for the function `gl.sim.WF.run()`. 
+To further customise dispersal, we can use the function `gl.sim.create_dispersal()`. This function produces a CSV file which contains the dispersal parameters values for each pair of populations. This CSV file is to be used as input for the function `gl.sim.WF.run()`. 
+
+In the example below, we specify that we want to simulate four populations (`number_pops = 4`) which are all connected (`dispersal_type = "all_connected"`), one individual will disperse to each population (`number_transfers = 1`) every generation (`transfer_each_gen = 1`). Finally, we specify that we want to write the CSV file in the working directory using the R function `getwd()` and the parameter `outpath`.
 
 ```r
-gl.sim.create_dispersal(number_pops=10,
+gl.sim.create_dispersal(number_pops = 4,
                         dispersal_type = "all_connected",
                         number_transfers = 1,
                         transfer_each_gen = 1,
                         outpath = getwd() )
 ```
+
+The default name for this file is `dispersal_table.csv`, but you can change it using the parameter `outfile`. If you open this CSV file in Excel, it looks like this:
+
+
+
+Once that the CSV file is 
 
 ```r
 
