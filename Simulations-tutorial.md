@@ -104,7 +104,7 @@ Take into account that the simulations will take a little bit longer the first t
 
 **1. Interactive option**
 
-We first specify the variable in which we stored the output of the function `gl.sim.WF.table()` using the parameter `ref_table`. An interactive window will be displayed if we use the default value (interactive_vars = TRUE). In this window, we can specify the value of the parameters to run the simulations. When you are finished selecting the parameter values, click on the RUN button at the bottom of the window. 
+We first specify the variable in which we stored the output of the function `gl.sim.WF.table()` using the parameter `ref_table`. An interactive window will be displayed if we use the default value (`interactive_vars = TRUE`). In this window, we can specify the value of the parameters to run the simulations. When you are finished selecting the parameter values, click on the RUN button at the bottom of the window. 
 ```r
 res_sim <- gl.sim.WF.run(ref_table = ref_table)
 ```
@@ -211,7 +211,7 @@ The default name for this file is `dispersal_table.csv`, but you can change its 
 
 Once that the CSV file is produced, you can specify the values of the parameters `number_transfers` and `transfer_each_gen` for each population pair by opening the CSV file using Excel for example.
 
-To use this CSV file as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. In the example below:
+To specify that we want to use this CSV file as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. In the example below, we will simulate four populations (`number_pops_phase2`) with 50 individuals each (`population_size_phase2`). Note that the values for the parameter population_size_phase2 must be 
 
 ```r
 ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", 
@@ -225,81 +225,3 @@ res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv",
 
 ```
 
-
-Running simulations Simulations with dispersal The simulation with the default values, simulates populations with a ratio of effective population size (Ne) / census population size (Nc) equal to 1. This ratio can be modified by the user using the variable variance_offspring_phase2
-
-    res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv",ref_table=ref_table, interactive_vars = FALSE, seed =969869, gen_number_phase2 = 70, number_pops_phase2 = 2, dispersal_phase2 = TRUE, number_transfers_phase2 = 1, transfer_each_gen_phase2 = 4, population_size_phase2 = "50 50")
-
-COMPARING SIMULATIONS AGAINST THEORETICAL EXPECTATIONS
-
-    res_diag <- gl.diagnostics.sim(x=res_sim,pop_he = 1, pops_fst= c(1,2),Ne="50 50")
-
-In the first plot (Heterozygosity vs generations), population 1 loses heterozygosity at a lower rate as it would have an Ne ~ 87.5 instead of 50 because high dispersal increases Ne.
-
-In the second plot (FST vs generations), the function uses the variable values used in the simulations, which are stored in the genlight object, to calculate the theoretical FST (green horizontal line) and the theoretical number of generations required to reach FST equilibrium (blue vertical line).
-
-If you run again the simulations with dispersal_phase2 = FALSE, you will see that population 1 loses heterozygosity as expected
-USING A GENLIGHT OBJECT AS INPUT FOR THE SIMULATIONS
-
-Using a real dataset
-
-    real_data <- platypus.gl
-
-Filtering on call rate
-
-    real_data <- gl.filter.callrate(real_data,threshold = 1,verbose=0, plot.out = FALSE)
-
-Assigning SNP position
-
-    position(real_data) <- seq(1,10000000,10000000/nLoc(real_data))
-
-Assigning dummy chromosome name
-
-    chromosome(real_data) <- rep("1",nLoc(real_data))
-
-Running the simulations by changing variable values within the function
-
-    ref_table <- gl.sim.WF.table(file_var="ref_variables.csv",interactive_vars = FALSE, seed = 9813,x = real_data, real_loc=TRUE,real_freq=TRUE,chromosome_name="1")
-
-Running simulations
-
-    res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv",ref_table=ref_table, interactive_vars = FALSE, seed = 78973, sample_percent = 100,x = real_data,real_pops = TRUE,real_pop_size = TRUE,real_loc = TRUE, real_freq = TRUE, chromosome_name= "1", gen_number_phase2 =1)
-
-Visualising simulation with PCA
-
-simulations at generation 1
-
-    sims_test <- res_sim11 pcoa_sim <- gl.pcoa(sims_test,nfactors=2,verbose=0,plot.out = FALSE) plot_sim <- gl.pcoa.plot(pcoa_sim,sims_test)
-
-Real dataset
-
-    pcoa_real <- gl.pcoa(real_data,nfactors=2,verbose=0,plot.out = FALSE) plot_real <- gl.pcoa.plot(pcoa_real,real_data)
-
-From the plots we can see that simulated dataset replicates the patterns in the real dataset.
-USING TABLE TO MODIFY DISPERSAL
-
-creating the reference table for the simulations
-
-    res <- gl.sim.WF.table(file_var="ref_variables.csv", interactive_vars = FALSE,loci_deleterious = 100, loci_advantageous = 5,loci_mut_del = 1000, oci_mut_adv = 50)
-
-Creating a table to modify dispersal rate between specific populations. This table can be modified by the user "by hand" if required.
-
-    gl.sim.create_dispersal(number_pops=4, dispersal_type = "line",number_transfers = 1,transfer_each_gen = 5, outpath = getwd(),outfile = dispersal_table.csv")
-
-Running the simulations
-
-    res2 <- gl.sim.WF.run(file_var="sim_variables.csv", ref_table = res, file_dispersal = "dispersal_table.csv", every_gen = 10, sample_percent = 20,interactive_vars = FALSE, gen_number_phase2 = 100, number_pops_phase2 = 4,population_size_phase2= "50 50 50 50", dispersal_phase2 = TRUE, dispersal_type_phase2 = mutation = TRUE,mut_rate = 0.1)
-
-PCA ANIMATION WITH SIMULATIONS
-
-Producing PCA animation Subsetting first iteration of the simulations
-
-    sims <- res21
-
-Using lapply to analyse each generation of the simulations.
-
-    pcoa <- lapply(sims,gl.pcoa,nfactors=2,verbose=0,plot.out = FALSE) anim <- gl.pcoa.plot(glPca=pcoa,x=sims)
-
-Playing the animation
-
-    animate(anim,nframes=50,duration=10)
