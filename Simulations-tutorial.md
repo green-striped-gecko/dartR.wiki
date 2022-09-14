@@ -111,7 +111,7 @@ res_sim <- gl.sim.WF.run(ref_table = ref_table)
 
 The interactive window of the function `gl.sim.WF.run()` looks like this.
 
-
+![sim_function](https://user-images.githubusercontent.com/30304127/190125150-ffee1894-5422-4b99-addd-99d5c24f82b4.png)
 
 **2. CSV File option**
 
