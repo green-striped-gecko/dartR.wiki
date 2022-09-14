@@ -4,8 +4,7 @@
 
 Computer simulations are powerful tools for understanding complex evolutionary and genetic processes and their relationships to ecological processes. Simulations can be used, for example, to predict complex scenarios involving the interaction between evolutionary forces or evaluate the plausibility of alternative hypotheses or, validate and evaluate genetic methods, see [Hoban et al., 2012](https://www.researchgate.net/profile/Oscar-Gaggiotti/publication/221734387_Computer_simulations_Tools_for_population_and_evolutionary_genetics/links/09e4150c7878ead245000000/Computer-simulations-Tools-for-population-and-evolutionary-genetics.pdf) for more examples.
 
-We developed in `dartR` functions to simulate _in silico_ the five evolutionary forces, namely: **natural selection, genetic drift, mutation, gene flow and recombination**. These simulations follow the **Wright–Fisher model** i.e. 
-generations are not overlapping (parents and offspring do not coexist), population size remains constant across generations and mating is random. 
+We developed in `dartR` user-friendly functions to simulate _in silico_ the five evolutionary forces, namely: **natural selection, genetic drift, mutation, gene flow and recombination**. These simulations follow the **Wright–Fisher model** i.e. generations are forward in time and are not overlapping (parents and offspring do not coexist), population size is constant (in each generation the entire population is replaced by sampling the same number of offspring as there were parents in the previous generation), mating is random, all individuals reproduce and sex ratio is equal to one. 
 
 The simulation model can be customised by using close to 100 different parameters. These simulation parameters can be specified using three different options: 
 1. Using an interactive window created using `Shiny` (a web application framework for R).
@@ -111,7 +110,6 @@ The interactive window of the function `gl.sim.WF.run()` looks like this.
 
 ![sim_function](https://user-images.githubusercontent.com/30304127/189903461-a63c482d-cd97-42a4-859f-457e05ca2368.png)
 
-
 **2. CSV File option**
 
 In this option we used the CSV file `sim_variables.csv` to specify the values of the simulation variables. This template can be downloaded from [here](https://github.com/green-striped-gecko/dartR/files/9556901/sim_variables.csv) or you can locate the file included with **dartR** by typing in the R console:
@@ -149,11 +147,30 @@ ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", interactive_vars = 
 res_sim <- gl.sim.WF.run(file_var = "sim_variables.csv", ref_table = ref_table, interactive_vars = FALSE, phase1 = TRUE)
 ```
 
-## Simulations with gene flow (dispersal)
+## Simulating gene flow (dispersal)
 
-This function writes a CSV file called "dispersal_table.csv" which contains the dispersal variables for each pair of populations to be used as input for the function gl.sim.WF.run. The values of the variables can be modified using the columns "transfer_each_gen" and "number_transfers of this file.
+In the basic simulations, dispersal is symmetric, constant and equal. These parameters can be customised using the function `gl.sim.create_dispersal` (see more below). Dispersing individuals are sampled at random and the sex of the dispersing individual is alternated every time a dispersal event occurs. If two or more individuals are exchanged the same generation, half are males and half females. 
+
+Dispersal is controlled by three parameters:
+1. `number_transfers` determines the number of dispersing individuals in each dispersal event. 
+2. `transfer_each_gen` determines the interval of number of generations in which a dispersal event occurs.
+3. `dispersal_type` determines the type of dispersal. 
+
+Dispersal is modeled in three different ways which The `dispersal_type` parameter accepts either of three values see  image below):
+1. circle
+2. all_connected
+3. line
 
 ![dispersal_fig](https://user-images.githubusercontent.com/30304127/189896727-2fdff56b-e129-4760-a1f3-b13b037b828d.png)
+
+
+
+This function produces a CSV file (`dispersal_table.csv`) which contains the dispersal parameters values for each pair of populations. This CSV file is to be used as input for the function `gl.sim.WF.run()`.
+
+
+This function writes a CSV file called "dispersal_table.csv" which contains the dispersal variables for each pair of populations to be used as input for the function gl.sim.WF.run. The values of the variables can be modified using the columns `transfer_each_gen` and `number_transfers` of this file.
+
+
 
 Running simulations Simulations with dispersal The simulation with the default values, simulates populations with a ratio of effective population size (Ne) / census population size (Nc) equal to 1. This ratio can be modified by the user using the variable variance_offspring_phase2
 
