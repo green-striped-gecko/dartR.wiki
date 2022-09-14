@@ -174,6 +174,7 @@ Dispersal is modeled in three different ways which can be specified using the `d
 3. `line`
 
 In the figure below, blue circles represent populations and green lines represent gene flow between populations. 
+
 ![dispersal_fig](https://user-images.githubusercontent.com/30304127/189896727-2fdff56b-e129-4760-a1f3-b13b037b828d.png)
 
 As you might remember, the simulations can have two phases (the default is using just phase 2) and some parameters values can be different in each phase. To identify the parameters for phase 1, parameter names end with the words `phase1` and for phase 2 end with `phase2`. For example, if you want to change the dispersal type for phase 1, you would use the parameter `dispersal_type_phase1` and for phase 2 you would use the parameter `dispersal_type_phase2`.
@@ -206,6 +207,7 @@ gl.sim.create_dispersal(number_pops = 4,
 
 The default name for this file is `dispersal_table.csv`, but you can change it using the parameter `outfile`. If you open this CSV file in Excel, it looks like this:
 
+<img width="298" alt="image" src="https://user-images.githubusercontent.com/30304127/190125544-be3fd566-a7dd-42e2-a4cd-bb96cabb17e9.png">
 
 
 Once that the CSV file is 
