@@ -211,7 +211,9 @@ The default name for this file is `dispersal_table.csv`, but you can change its 
 
 Once that the CSV file is produced, you can specify the values of the parameters `number_transfers` and `transfer_each_gen` for each population pair by opening the CSV file using Excel for example.
 
-To specify that we want to use this CSV file as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. In the example below, we will simulate four populations (`number_pops_phase2`) with 50 individuals each (`population_size_phase2`). Note that the values for the parameter population_size_phase2 must be 
+To specify that we want to use this CSV file as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. 
+
+For example, in the code below, we will simulate four populations (`number_pops_phase2`) with 50 individuals each (`population_size_phase2`). Note that the values for the parameter `population_size_phase2` must be quoted an separated by a space. 
 
 ```r
 ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", 
