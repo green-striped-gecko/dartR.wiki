@@ -1,7 +1,0 @@
-[Overview](https://github.com/green-striped-gecko/dartR/wiki/Simulations-tutorial#overview)
-[Performing simulations](https://github.com/green-striped-gecko/dartR/wiki/Simulations-tutorial#performing-simulations)
-[Producing the reference table](https://github.com/green-striped-gecko/dartR/wiki/Simulations-tutorial#producing-the-reference-table)
-[Running the actual simulations](https://github.com/green-striped-gecko/dartR/wiki/Simulations-tutorial#running-the-actual-simulations)
-[Simulations with two phases](https://github.com/green-striped-gecko/dartR/wiki/Simulations-tutorial#simulations-with-two-phases)
-[Simulating Gene Flow (dispersal)](https://github.com/green-striped-gecko/dartR/wiki/Simulations-tutorial#simulating-gene-flow-dispersal)
-[Simulating Genetic Drift](https://github.com/green-striped-gecko/dartR/wiki/Simulations-tutorial#simulating-genetic-drift)
