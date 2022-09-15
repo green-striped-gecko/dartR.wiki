@@ -211,7 +211,7 @@ The default name for this file is `dispersal_table.csv`, but you can change its 
 
 Once that the CSV file is produced, you can specify the values of the parameters `number_transfers` and `transfer_each_gen` for each population pair by opening the CSV file using Excel for example.
 
-For example, in the code below, we will simulate four populations (`number_pops_phase2`) with 50 individuals each (`population_size_phase2`). Note that the values for the parameter `population_size_phase2` must be quoted, separated by a space and have the same number of values as there are populations to simulate. Finally, to specify that we want to use the CSV file `dispersal_table.csv` as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. 
+For example, in the code below, we will simulate four populations (`number_pops_phase2`) with 50 individuals each (`population_size_phase2`). Note that the values for the parameter `population_size_phase2` must be quoted, be even, separated by a space and have the same number of values as there are populations to simulate. Finally, to specify that we want to use the CSV file `dispersal_table.csv` as input for the function `gl.sim.WF.run()`, we use the parameter `file_dispersal`. 
 
 ```r
 ref_table <- gl.sim.WF.table(file_var = "ref_variables.csv", 
@@ -231,6 +231,11 @@ Genetic drift is the effect, or the tendency to reduce genetic diversity and inc
 The effects of genetic drift depend on `effective population size` (_Ne_) and not on the actual or census population size (_Nc_). The smaller _Ne_ is, the stronger the effects of genetic drift.
 
 The simulation with the default values, simulates populations with a ratio _Ne_/_Nc_ = 1 (see "Validation" section below). This ratio can be modified by the user using the parameter `variance_offspring` (see "Calibration" section below). 
+
+## Simulating Natural Selection 
+
+In the simulations, selection is directional (replaces one allele by another) and individual fitness is calculated using the multiplicative model (cumulative multiplication of the fitness of each locus in the individual). 
+
 
 `real`
 `neutral`
