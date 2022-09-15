@@ -41,7 +41,7 @@ We use the function `gl.sim.WF.table()` to produce the reference table. This tab
 - **loc_bp** - chromosome location in base pairs.
 - **loc_cM** - chromosome location in centiMorgans.
 - **chr_name** - chromosome name.
-- **type** - SNP type.
+- **type** - locus type.
 
 An example of this table is below.
 
@@ -234,13 +234,23 @@ The simulation with the default values, simulates populations with a ratio _Ne_/
 
 ## Simulating Natural Selection 
 
-In the simulations, selection is directional (replaces one allele by another) and individual fitness is calculated using the multiplicative model (cumulative multiplication of the fitness of each locus in the individual). 
+In the simulations, selection is directional (replaces one allele by another) and it is used to and individual fitness is calculated using the multiplicative model (cumulative multiplication of the fitness of each locus in the individual). 
+
+Selection For loci under selection with a deleterious allele “a” and an alternative allele “A”, the relative fitness (w) of each allele combination within a locus within an individual (i.e. genotype) are: wAA = 1, wAa = 1 − hs, and waa = 1 – s, where h is the dominance coefficient of the deleterious allele and s is the selection coefficient of the deleterious allele. 
+
+For loci under selection with a beneficial allele “a” and an alternative allele “A”, the relative fitness (w) of each allele combination within a locus within an individual (i.e. genotype) are: wAA = 1, wAa = 1 + hs, and waa = 1 + s, where h is the dominance coefficient of the beneficial allele and s is the selection coefficient of the beneficial allele.
+
+There are seven types of locus:
+1. `real` locus based on a real location using as input a genlight object (see section "Using real information as input"). This locus type has alleles with no effects on fitness (w = 1 for all genotypes).
+2. `neutral` locus with alleles with no effects on fitness (w = 1 for all genotypes).
+3. `deleterious` locus with one allele with detrimental effects on fitness (wAA = 1, wAa = 1 − hs, and waa = 1 – s).
+4. `advantageous` locus with one allele with beneficial effects on fitness (wAA = 1, wAa = 1 + hs, and waa = 1 + s). 
+5. `mutation_neu` locus with mutation with alleles with no effects on fitness (w = 1 for all genotypes).
+6. `mutation_del` locus with mutation with one allele with detrimental effects on fitness (wAA = 1, wAa = 1 − hs, and waa = 1 – s). 
+7. `mutation_adv` locus with with one allele with beneficial effects on fitness (wAA = 1, wAa = 1 + hs, and waa = 1 + s). 
+
+In a relative fitness model (selection_model = ”relative”), also called soft selection or density dependent selection (Wallace, 1975; Lesecque et al., 2012), the fitness of each individual (W) is dependent on the fitness of other individuals in the population (i.e., based on competition). In this model, first the fitness of each offspring (W) is recalculated as Wrelative = W / summation of the fitness of all offspring. Afterwards, offspring are selected (equal sex ratio) to become parents of the next generation with a probability equal to their recalculated fitness (Wrelative; Lesecque et al., 2012). For example, if we had four individuals with fitnesses (W) of 0.1, 0.2, 0.3, and 0.2 the first individual would be selected on average Wrelative = 0.1 / (0.1 + 0.2 + 0.3 + 0.2) = 0.125 of the time to become parent of the next generation.
+
+In an absolute fitness model (selection_model = ”absolute”), also called hard selection or density independent selection (Wallace, 1975; Lesecque et al., 2012), genetic load is defined as “the loss of fitness resulting from deleterious alleles maintained by mutation- selection balance” (Agrawal & Whitlock, 2012). Genetic load effectively measures the fraction of the population that fails to survive or reproduce (Charlesworth & Charlesworth, 2010). The fitness of each individual (W) is independent of the fitness of other individuals in the population (Wallace, 1975). In this model, first a random number is sampled from a uniform distribution within an interval between 0 and genetic_load, which is an approximation of the genetic load of the proportion of the genome that is simulated. This approximation can be guided by equations to calculate genetic load described in the Section 3.2.1.7.4. Afterwards, individuals are set to death if the random number is larger than the total fitness of the individual (W; Wang et al., 1999). Finally, offspring are sampled at random (equal sex ratio) from the remaining live offspring to become parents of the next generation.
 
 
-`real`
-`neutral`
-`deleterious`
-`advantageous`
-`mutation_neu`
-`mutation_del`
-`mutation_adv`
