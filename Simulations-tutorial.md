@@ -230,6 +230,12 @@ Genetic drift is the effect, or the tendency to reduce genetic diversity and inc
 
 The effects of genetic drift depend on `effective population size` (_Ne_) and not on the actual or census population size (_Nc_). The smaller _Ne_ is, the stronger the effects of genetic drift.
 
-The simulation with the default values, simulates populations with a ratio Ne/Nc = 1 (see "Validation" section below). This ratio can be modified by the user using the parameter `variance_offspring` (see "Calibration" section below). 
+The simulation with the default values, simulates populations with a ratio _Ne_/_Nc_ = 1 (see "Validation" section below). This ratio can be modified by the user using the parameter `variance_offspring` (see "Calibration" section below). 
 
-
+`real`
+`neutral`
+`deleterious`
+`advantageous`
+`mutation_neu`
+`mutation_del`
+`mutation_adv`
