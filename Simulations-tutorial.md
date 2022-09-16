@@ -6,7 +6,7 @@ Computer simulations are powerful tools for understanding complex evolutionary a
 
 We developed in `dartR` user-friendly functions to simulate _in silico_ the five evolutionary forces, namely: **natural selection, genetic drift, mutation, gene flow and recombination**. These simulations follow the **Wright–Fisher model** i.e. generations are forward in time, discrete (birth, reproduction and death is simultaneous for all individuals and synchronous among all individuals), and not overlapping (parents and offspring do not coexist), population size is constant (in each generation the entire population is replaced by sampling the same number of offspring as there were parents in the previous generation), mating is random within populations, all individuals reproduce and sex ratio is equal to one. 
 
-The simulation model can be customised by using close to 100 different parameters. These simulation parameters can be specified using three different options: 
+The simulation model can be customised by using more than 100 different parameters. These simulation parameters can be specified using three different options: 
 1. Using an interactive window created using `Shiny` (a web application framework for R).
 2. Using a CSV file template. 
 3. Using a combination of the CSV file and parameters within the function. 
