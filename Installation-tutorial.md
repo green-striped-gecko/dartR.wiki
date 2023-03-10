@@ -44,7 +44,7 @@ xcode-select --install
 
 4. Install **Homebrew** by typing in the **Terminal app** the code below. **Homebrew** is a management system that simplifies the installation of software on macOS and Linux.
 ```
-ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
 5. Add **Homebrew** to your PATH **if prompted**. After installing **Homebrew** you might see that in the last message "==> Next steps:" describes further instructions. Follow these instructions and type them in the **Terminal app**. These instructions should might be something similar to:
