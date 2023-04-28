@@ -4,7 +4,7 @@
 
 2. Download and install **RStudio** from [here](https://www.rstudio.com/products/rstudio/download/#download).
 
-3. Download and install **Rtools** from [here](https://cran.r-project.org/bin/windows/Rtools/rtools42/files/rtools42-5253-5107-signed.exe). **Rtools** is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
+3. Download and install **Rtools** from [here](https://cran.r-project.org/bin/windows/Rtools/). **Rtools** is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
 
 4. Install the R package **devtools**. Open **RStudio** and type in the **R console**:
 ```r
