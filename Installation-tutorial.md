@@ -198,9 +198,8 @@ Please note that you should provide the package repository (github/cran), the br
 
 Due to CRAN requirements, even after installing the **dartRverse** using this approach, some of the functions require additional installation of packages. This is not to tease users, it is because we want to make sure the packages do not fall over because of an incompatibility of one function (often users do not use all functions anyway). We are working on a command that installs all packages in one go for those users that want to have all functions available. However, this is not a priority at the moment. If you want to use a function and it is not available, please install the package that is required. If you are not sure which package is required, please check the documentation of the function or ask on our Google Groups Forum. We are happy to help. ;-)
 
-::: callout-important
-For the Kioloa workshop we had quite a few last minute changes. Hence we will use the packages as installed on the RStudio Cloud. If you want to run the workshop on your own machine, please install the latest R \[ \>=4.3\], the latest Rstudio \[\>=2023.12\] and the dev branch GitHub version of the packages : dartR.base, dartR.data, dartR.sim, dartR.popgen, dartR.spatial, dartR.captive, dartR.sexlinked. \[e.g. installing via: `dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")`
-:::
+
+**Important!:_** For the Kioloa workshop we had quite a few last minute changes. Hence we will use the packages as installed on the RStudio Cloud. If you want to run the workshop on your own machine, please install the latest R \[ \>=4.3\], the latest Rstudio \[\>=2023.12\] and the dev branch GitHub version of the packages : dartR.base, dartR.data, dartR.sim, dartR.popgen, dartR.spatial, dartR.captive, dartR.sexlinked. \[e.g. installing via: `dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")`
 
 
 ## Using legacy **dartR**
