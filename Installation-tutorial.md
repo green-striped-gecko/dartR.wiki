@@ -6,21 +6,8 @@
 
 3. Download and install the latest version of **Rtools** from [here](https://cran.r-project.org/bin/windows/Rtools/). **Rtools** is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
 
-4. Install the R package **devtools**. Open **RStudio** and type in the **R console**:
-```r
-install.packages("devtools")
-```
+4. Install **dartRverse**, see the specific section for this step below.
 
-5. Install the R package **SNPRelate** by typing in the **R console**:
-```r
-library(devtools)
-install_github("zhengxwen/gdsfmt")
-install_github("zhengxwen/SNPRelate")
-```
-
-6. Install **dartRverse**, see the specific section for this step below.
-
-**We are done!!!**
 
 ## For **MACOS** 
 
@@ -76,19 +63,7 @@ dir.create('~/.R')
 write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`", file='~/.R/Makevars', col.names = FALSE, row.names = FALSE, quote = FALSE)
 ```
 
-12. Install R package **devtools** by typing in the **R console** the command below.
-```r
-install.packages("devtools")
-```
-
-13. Install the R package **SNPRelate** from its GitHub repository by typing in the **R console** the commands below. If installation was successful you should see that the last message is `DONE (gdsfmt)` and `DONE (SNPRelate)`.
-```r
-library(devtools)
-install_github("zhengxwen/gdsfmt")
-install_github("zhengxwen/SNPRelate")
-```
-
-14. Install **dartRverse**, see the specific section for this step below.
+12. Install **dartRverse**, see the specific section for this step below.
 
 ## For **LINUX** (Ubuntu 20.04)
 
@@ -126,19 +101,7 @@ source ~/.profile
 rstudio
 ```
 
-9. Install R package **devtools**. In the **R console** of **RStudio** type:
-```r
-install.packages("devtools")
-```
-
-10. Install the R package **SNPRelate** by typing in the **R console**:
-```r
-library(devtools)
-install_github("zhengxwen/gdsfmt")
-install_github("zhengxwen/SNPRelate")
-```
-
-11. Install **dartRverse**, see the specific section for this step below.
+9. Install **dartRverse**, see the specific section for this step below.
 
 # dartRverse
 
@@ -152,11 +115,11 @@ We have developed a new suit of packages called **dartRverse** packages, that wi
 -   Easier to become a contributor.
 -   Have your own package developed that can be branded as part of the **dartRverse**.
 
-The main paradigm was also that for our users nothing (or at as little as possible) needed to change and all existing code and scripts should still work. Also the installation process was meant to be straightforward and finally the coexistance between dartR and dartRverse packages should be possible (for the interim until dartR will be no longer supported).
+The main paradigm was also that for our users nothing (or at as little as possible) needed to change and all existing code and scripts should still work. Also the installation process was meant to be straightforward and finally the coexistence between dartR and **dartRverse** packages should be possible (for the interim until **dartR** will be no longer supported).
 
 ## Installation
 
-### install dartRverse
+### install **dartRverse**
 
 ```{r, eval=FALSE}
 
@@ -172,19 +135,19 @@ install.packages("dartRverse")
 
 The **dartRverse** package is the first package to install and its only purpose is to support the installation of the other **dartRverse** packages. It will also be the first port of call to provide links to tutorials and other documentation.
 
-If everything works well this should install two more packages with form the core version of **dartRverse**, namely dartR.base and dartR.data. Those core packages have all the main function of old dartR package that deals with input, conversion, reporting and filtering of data. Also some base function to analyse data (e.g. PCoA, Fst) are included.
+If everything works well this should install two more packages from the core version of **dartRverse**, namely **dartR.base** and **dartR.data**. Those core packages have all the main function of old **dartR** package that deals with input, conversion, reporting and filtering of data. Also some base functions to analyse data (e.g. PCoA, Fst) are included.
 
-Once the **dartRverse** package has been installed we can load the package to check which part of the **dartRverse** has been installed.
+Once the **dartRverse** package has been installed, we can load the package to check which part of the **dartRverse** has been installed.
 
 ```{r, eval=FALSE}
 library(dartRverse)
 ```
 
-### install additional packages
+### Install additional packages
 
 Now we can install the additional packages that are part of the **dartRverse**. Depending on your needs you can install all of them or only the one you are interested.
 
-For example if you are interested in additional functions to analyse population structure (e.g. run STRUCTURE or faststructure) you can install the **dartR.popgen** package. If you are interested in functions that support the simulation of data you can install the dartR.sim package.
+For example, if you are interested in additional functions to analyse population structure (e.g. run STRUCTURE or FastStructure) you can install the **dartR.popgen** package. If you are interested in functions that support the simulation of data you can install the **dartR.sim** package.
 
 You can check which packages are available and which of them you have installed by typing:
 
@@ -209,13 +172,13 @@ install.packages("dartR.sim")
 
 ### Github repositories
 
-We make all of our packages available via CRAN. The reason for this is that CRAN packages follow a stringent testing before they are allowed to be uploaded to CRAN and therefore are more likely to contain less errors then packages that are available on other repositories. Nevertheless we also make our packages available during development via github.
+We make all of our packages available via CRAN. The reason for this is that CRAN packages follow a stringent testing before they are allowed to be uploaded to CRAN and therefore are more likely to contain less errors then packages that are available on other repositories. Nevertheless we also make our packages available during development via GitHub.
 
 You can find the repositories under: <https://github.com/green-striped-gecko/dartR.base> \[for the dartR.base package\] and equivalent for the other packages.
 
-The reason why you might want to install a package from github is that you want to use the latest version of the package. However, you should be aware that the packages on github are not tested and therefore might contain errors. Also the packages on github might be updated on a daily basis and therefore might change without notice.
+The reason why you might want to install a package from GitHub is that you want to use the latest version of the package. However, you should be aware that the packages on GitHub are not tested and therefore might contain errors. Also the packages on GitHub might be updated on a daily basis and therefore might change without notice.
 
-We use different branches and they are reflecting different stages of development and majurity.
+We use different branches and they are reflecting different stages of development and maturity.
 
 -   main (the main branch, which is equivalent to the current CRAN version)
 -   dev (development branch, which has the latest functions that might be in the next CRAN version, but have not been tested yet)
@@ -231,15 +194,12 @@ dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")
 
 This install the dev branch of **dartR.base** from CRAN. All main and dev branches are tested if they can be installed (and some additional error checks via): <https://github.com/green-striped-gecko/dartRverse>
 
-Please note that you should provide the package repository (github/cran), the branch (main, dev,dev_name) and version number in case you want to report a bug. You can use the github methods to report issues or use our google group: <https://groups.google.com/d/forum/dartr>.
+Please note that you should provide the package repository (github/cran), the branch (main, dev, dev_name) and version number in case you want to report a bug. You can use the GitHub methods to report issues or use our Google Groups Forum: <https://groups.google.com/d/forum/dartr>.
 
-::: callout-note
-![](images/task.png){#id .class width="48" height="48"} Due to CRAN requirements even after installing the dartRverse using this approach, some of the functions require additional installation of packages. This is not to tease users, it is because we want to make sure the packages do not fall over because of an incompatibility of one function (often users do not use all functions anyway). We are working on a command that installs all packages in one go for those users that want to have all functions available. However, this is not a priority at the moment. If you want to use a function and it is not available, please install the package that is required. If you are not sure which package is required, please check the documentation of the function or ask on our google group. We are happy to help. ;-)
-:::
+Due to CRAN requirements, even after installing the **dartRverse** using this approach, some of the functions require additional installation of packages. This is not to tease users, it is because we want to make sure the packages do not fall over because of an incompatibility of one function (often users do not use all functions anyway). We are working on a command that installs all packages in one go for those users that want to have all functions available. However, this is not a priority at the moment. If you want to use a function and it is not available, please install the package that is required. If you are not sure which package is required, please check the documentation of the function or ask on our Google Groups Forum. We are happy to help. ;-)
 
-::: callout-important
-![](images/pirat.png){#id .class width="48" height="48"} For the kioloa workshop we had quite a few last minute changes. Hence we will use the packages as installed on the posit cloud. If you want to run the workshop on your own machine, please install the lastest R \[ \>=4.3\], the lastest Rstudio \[\>=2023.12\] and the dev branch github version of the packages : dartR.base, dartR.data, dartR.sim, dartR.popgen, dartR.spatial, dartR.captive, dartR.sexlinked. \[e.g. installing via: `dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")` \]
-:::
+###For the Kioloa workshop we had quite a few last minute changes. Hence we will use the packages as installed on the RStudio Cloud. If you want to run the workshop on your own machine, please install the latest R \[ \>=4.3\], the latest Rstudio \[\>=2023.12\] and the dev branch GitHub version of the packages : dartR.base, dartR.data, dartR.sim, dartR.popgen, dartR.spatial, dartR.captive, dartR.sexlinked. \[e.g. installing via: `dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")`###
+
 
 ## Using legacy **dartR**
 
