@@ -140,17 +140,17 @@ install_github("zhengxwen/SNPRelate")
 
 11. Install **dartRverse**, see the specific section for this step below.
 
-# dartRverse {.unnumbered}
+# dartRverse
 
 ## Rationale
 
-We have developed a new suit of packages called "dartRverse" packages, that will replace the previous dartR package, which soon will be no longer supported. The new suit of packages are meant to be a 1:1 replacement and only in some instance very minor changes will be needed to update previous code. For example we reworked on the "output" of all functions, now being able to save figures in specified folders, which can be easier recovered and manipulated for further tweaking. The main reasons for splitting dartR into several packages and developing the dartRverse suit of packages was difficulty to maintain dartR, because of limits imposed by CRAN, but also limits due the the long time to test new function, when compiling the package. Therefore we were forced to split the package into several smaller packages. This has several advantages and in the best of all cases no disadvantages.
+We have developed a new suit of packages called **dartRverse** packages, that will replace the previous dartR package, which soon will be no longer supported. The new suit of packages are meant to be a 1:1 replacement and only in some instance very minor changes will be needed to update previous code. For example we reworked on the "output" of all functions, now being able to save figures in specified folders, which can be easier recovered and manipulated for further tweaking. The main reasons for splitting dartR into several packages and developing the **dartRverse** suit of packages was difficulty to maintain dartR, because of limits imposed by CRAN, but also limits due the the long time to test new function, when compiling the package. Therefore we were forced to split the package into several smaller packages. This has several advantages and in the best of all cases no disadvantages.
 
--   easier maintenance
--   faster development
--   less dependencies on other packages
--   easier to become a contributor
--   have your own package developed that can be branded as part of the dartRverse
+-   Easier maintenance.
+-   Faster development.
+-   Less dependencies on other packages.
+-   Easier to become a contributor.
+-   Have your own package developed that can be branded as part of the **dartRverse**.
 
 The main paradigm was also that for our users nothing (or at as little as possible) needed to change and all existing code and scripts should still work. Also the installation process was meant to be straightforward and finally the coexistance between dartR and dartRverse packages should be possible (for the interim until dartR will be no longer supported).
 
@@ -170,47 +170,41 @@ install.packages("dartRverse")
 
 ```
 
-The dartRverse package is the first package to install and its only purpose is to support the installation of the other dartRverse packages. It will also be the first port of call to provide links to tutorials and other documentation.
+The **dartRverse** package is the first package to install and its only purpose is to support the installation of the other **dartRverse** packages. It will also be the first port of call to provide links to tutorials and other documentation.
 
-If everything works well this should install two more packages with form the core version of dartRverse, nameley dartR.base and dartR.data. Those core packages have all the main function of old dartR package that deals with input, conversion, reporting and filtering of data. Also some base function to analysse data (e.g. PCoA, Fst) are included.
+If everything works well this should install two more packages with form the core version of **dartRverse**, namely dartR.base and dartR.data. Those core packages have all the main function of old dartR package that deals with input, conversion, reporting and filtering of data. Also some base function to analyse data (e.g. PCoA, Fst) are included.
 
-Once the dartRverse package has been installed we can load the package to check which part of the dartRverse has been installed.
+Once the **dartRverse** package has been installed we can load the package to check which part of the **dartRverse** has been installed.
 
 ```{r, eval=FALSE}
 library(dartRverse)
 ```
 
-![](images/dartRverse.png){fig-align="left"}
-
 ### install additional packages
 
-Now we can install the additional packages that are part of the dartRverse. Depending on your needs you can install all of them or only the one you are interested.
+Now we can install the additional packages that are part of the **dartRverse**. Depending on your needs you can install all of them or only the one you are interested.
 
-For example if you are interested in additional functions to analyse population structure (e.g. run STRUCTURE or faststructure) you can install the dartR.popgen package. If you are interested in functions that support the simulation of data you can install the dartR.sim package.
+For example if you are interested in additional functions to analyse population structure (e.g. run STRUCTURE or faststructure) you can install the **dartR.popgen** package. If you are interested in functions that support the simulation of data you can install the dartR.sim package.
 
-You can check which packages are avaialbel and which of them you have installed by typing:
+You can check which packages are available and which of them you have installed by typing:
 
 ```{r, eval=FALSE}
 dartRverse::dartRverse_install()
 
 ```
 
-![](images/dartRverse_install.png){fig-align="left"}
-
 The currently available packages are:
 
--   dartR.sim (simulate SNP data)
--   dartR.popgen (run population genetic analysis)
--   dartR.spatial (run landscape genetic analysis)
--   dartR.captive (estimate relatedness, support captive breeding)
--   dartR.sexlinked (identify sexlinked markers, not ready yet)
+-   **dartR.sim** (simulate SNP data).
+-   **dartR.popgen** (run population genetic analysis).
+-   **dartR.spatial** (run landscape genetic analysis).
+-   **dartR.captive** (estimate relatedness, support captive breeding).
+-   **dartR.sexlinked** (identify sex-linked markers, not ready yet).
 
-So to install the dartR.sim simply type:
+So to install the **dartR.sim** simply type:
 
 ```{r, eval=FALSE}
-
 install.packages("dartR.sim")
-
 ```
 
 ### Github repositories
@@ -227,11 +221,15 @@ We use different branches and they are reflecting different stages of developmen
 -   dev (development branch, which has the latest functions that might be in the next CRAN version, but have not been tested yet)
 -   dev_name (these are branches of our main developers and are used for testing and development of new functions. Installing functions from here might cause problems and should only be done if you know what you are doing)
 
-dartRverse supports the installation of github version of the packages using the following syntax:
+**dartRverse** supports the installation of GitHub version of the packages using the following syntax:
 
-`dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")`
+```{r, eval=FALSE}
 
-This install the dev branch of dartR.base from CRAN. All main and dev branches are tested if they can be installed (and some additional error checks via): <https://github.com/green-striped-gecko/dartRverse>
+dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")
+
+```
+
+This install the dev branch of **dartR.base** from CRAN. All main and dev branches are tested if they can be installed (and some additional error checks via): <https://github.com/green-striped-gecko/dartRverse>
 
 Please note that you should provide the package repository (github/cran), the branch (main, dev,dev_name) and version number in case you want to report a bug. You can use the github methods to report issues or use our google group: <https://groups.google.com/d/forum/dartr>.
 
@@ -243,9 +241,9 @@ Please note that you should provide the package repository (github/cran), the br
 ![](images/pirat.png){#id .class width="48" height="48"} For the kioloa workshop we had quite a few last minute changes. Hence we will use the packages as installed on the posit cloud. If you want to run the workshop on your own machine, please install the lastest R \[ \>=4.3\], the lastest Rstudio \[\>=2023.12\] and the dev branch github version of the packages : dartR.base, dartR.data, dartR.sim, dartR.popgen, dartR.spatial, dartR.captive, dartR.sexlinked. \[e.g. installing via: `dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")` \]
 :::
 
-## Using legacy dartR
+## Using legacy **dartR**
 
-For whatever reason you might want to use legacy dartR, instead of the dartRverse packages \[e.g. for initial testing\]. The good news is that both packages can be installed next to each other, but you need to make sure you detach the other package. This can be done in Rstudio via the package tab by unticking the packages. Please note the order you unclick packages is important. So first the non-core packages (dartR.sim, dartR.popgen, dartR.captive, dartR.spatial), then dartRverse followed by the core packages dartR.base and finally dartR.data. If you do not follow the correct order you get a warning message and it will not detach the package. If you want to use code, type:
+For whatever reason you might want to use legacy **dartR**, instead of the **dartRverse** packages \[e.g. for initial testing\]. The good news is that both packages can be installed next to each other, but you need to make sure you detach the other package. This can be done in Rstudio via the package tab by unticking the packages. Please note the order you unloud packages is important. So first the non-core packages (dartR.sim, dartR.popgen, dartR.captive, dartR.spatial), then **dartRverse** followed by the core packages dartR.base and finally dartR.data. If you do not follow the correct order you get a warning message and it will not detach the package. If you want to use code, type:
 
 ```{r, eval=FALSE}
 detach("package:dartR.sim", unload = TRUE)
@@ -258,23 +256,22 @@ detach("package:dartR.base", unload = TRUE)
 detach("package:dartR.data", unload = TRUE)
 ```
 
-Now you can load the legacy dartR package and use it as before.
+Now you can load the legacy **dartR** package and use it as before.
 
 ```{r, eval=FALSE}
 library(dartR)
 ```
 
-To unload dartR you can use the Packages tab as described before or the following code:
+To unload **dartR** you can use the Packages tab as described before or the following code:
 
 ```{r, eval=FALSE}
-
 detach("package:dartR", unload = TRUE)
 detach("package:dartR.data", unload = TRUE)
 ```
 
-## Using dartRverse
+## Using **dartRverse**
 
-To use dartRverse you can simply load the package and use it as before.
+To use **dartRverse** you can simply load the package and use it as before.
 
 ```{r, eval=FALSE}
 library(dartRverse)
