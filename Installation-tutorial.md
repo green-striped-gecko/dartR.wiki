@@ -6,26 +6,26 @@
 
 3. Download and install the latest version of **Rtools** from [here](https://cran.r-project.org/bin/windows/Rtools/). **Rtools** is a toolchain bundle used for building R packages from source (those that need compilation of C/C++ or Fortran code).
 
-4. Install **dartRverse**, see the specific section for this step below.
+4. Install **dartRverse**; see the specific section for this step below.
 
 
 ## For **MACOS** 
 
 1. Download and run the **R** installer from [here](https://cran.r-project.org/bin/macosx/).
 
-2. Download and open the **RStudio app** from [here](https://www.rstudio.com/products/rstudio/download/#download). To install it you need to drag the application to the applications folder.
+2. Download and open the **RStudio app** from [here](https://www.rstudio.com/products/rstudio/download/#download). You must drag the application to the Applications folder to install it.
 
 3. Install **Command-Line tools**. Open the **Terminal app** and type:
 ```
 xcode-select --install
 ```
 
-4. Install **Homebrew** by typing in the **Terminal app** the code below. **Homebrew** is a management system that simplifies the installation of software on macOS and Linux.
+4. Install **Homebrew** by typing in the **Terminal app** the code below. **Homebrew** is a management system that simplifies software installation on macOS and Linux.
 ```
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
-5. Add **Homebrew** to your PATH **if prompted**. After installing **Homebrew** you might see that in the last message "==> Next steps:" describes further instructions. Follow these instructions and type them in the **Terminal app**. These instructions should might be something similar to:
+5. Add **Homebrew** to your PATH **if prompted**. After installing **Homebrew**, you might see that the last message, "==> Next steps:" describes further instructions. Follow these instructions and type them in the **Terminal app**. These instructions should be something similar to the following:
 ```
 echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/m1/.zprofile
 eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -41,7 +41,7 @@ brew install gcc
 gcc --version
 ```
 
-8. Make a **symlink** (a symbolic link that points to another file or folder on your computer) from your GCC version to gcc using the **Terminal app**. Replace the `X` in the code below with the GCC version that you checked in the previous step.
+8. Make a **symlink** (a symbolic link that points to another file or folder on your computer) from your GCC version to gcc using the **Terminal app**. Replace the `X` in the code below with the GCC version you checked in the previous step.
 ```
 ln -s gcc-X gcc
 ```
@@ -63,7 +63,7 @@ dir.create('~/.R')
 write.table("FLIBS=`gfortran -print-search-dirs | grep '^libraries:' | sed 's|libraries: =||' | sed 's|:| -L|g' | sed 's|^|-L|'`", file='~/.R/Makevars', col.names = FALSE, row.names = FALSE, quote = FALSE)
 ```
 
-12. Install **dartRverse**, see the specific section for this step below.
+12. Install **dartRverse**; see the specific section for this step below.
 
 ## For **LINUX** (Ubuntu 20.04)
 
@@ -101,13 +101,13 @@ source ~/.profile
 rstudio
 ```
 
-9. Install **dartRverse**, see the specific section for this step below.
+9. Install **dartRverse**; see the specific section for this step below.
 
 # dartRverse
 
 ## Rationale
 
-We have developed a new suit of packages called **dartRverse**, that will replace the previous **dartR** package, which soon will be no longer supported. The **dartRverse** is meant to be a 1:1 replacement of **dartR** and only in very few instances very minor changes will be needed to update previous code. For example, we reworked the "output" of all functions, now being able to save figures in specified folders, which can be easier recovered and manipulated for further tweaking. The main reasons for splitting **dartR** into several packages and developing the **dartRverse** suit of packages was difficulty to maintain **dartR**, because of limits imposed by CRAN, but also limits due the the long time to test new functions, when compiling the package. Therefore, we were forced to split the package into several smaller packages. This has several advantages and in the best of all cases no disadvantages.
+We have developed a new suite of packages called **dartRverse**that will replace the previous **dartR** package, which will no longer be supported. The **dartRverse** is meant to be a 1:1 replacement of **dartR**, and only in very few instances will minor changes be needed to update the previous code. For example, we reworked the "output" of all functions, now being able to save figures in specified folders, which can be quickly recovered and manipulated for further tweaking. The main reasons for splitting **dartR** into several packages and developing the **dartRverse** suit of packages was the difficulty of maintaining **dartR**because of limits imposed by CRAN, but also limits due to the long time to test new functions when compiling the package. Therefore, we were forced to split the package into several smaller packages. This has several advantages and no disadvantages in the best of all cases.
 
 -   Easier maintenance.
 -   Faster development.
@@ -115,7 +115,7 @@ We have developed a new suit of packages called **dartRverse**, that will replac
 -   Easier to become a contributor.
 -   Have your own package developed that can be branded as part of the **dartRverse**.
 
-The main paradigm was also that for our users nothing (or at as little as possible) needs to change and all existing code and scripts should still work. Also, the installation process was meant to be straightforward and finally the coexistence between **dartR** and **dartRverse** packages should be possible (for the interim until **dartR** will be no longer supported).
+The main paradigm was also that for our users, nothing (or at as little as possible) needs to change, and all existing code and scripts should still work. Also, the installation process was meant to be straightforward, and finally, the coexistence between **dartR** and **dartRverse** packages should be possible (for the interim until **dartR** will no longer be supported).
 
 ## Installation
 
@@ -123,7 +123,7 @@ The main paradigm was also that for our users nothing (or at as little as possib
 
 ```{r, eval=FALSE}
 
-#installs the necessary bioconductor packages
+#installs the necessary Bioconductor packages
 install.packages("devtools")
 install.packages("BiocManager")
 BiocManager::install("SNPRelate")
@@ -133,9 +133,9 @@ install.packages("dartRverse")
 
 ```
 
-The **dartRverse** package is the first package to install and its only purpose is to support the installation of the other **dartRverse** packages. It will also be the first port of call to provide links to tutorials and other documentation.
+The **dartRverse** package is the first package to be installed, and its only purpose is to support the installation of the other **dartRverse** packages. It will also be the first port of call to provide links to tutorials and other documentation.
 
-If everything works well this should install two more packages from the core version of **dartRverse**, namely **dartR.base** and **dartR.data**. Those core packages have all the main function of old **dartR** package that deals with input, conversion, reporting and filtering of data. Also some base functions to analyse data (e.g. PCoA, Fst) are included.
+If everything works well, this should install two more packages from the core version of **dartRverse**, namely **dartR.base** and **dartR.data**. Those core packages have all the main functions of the old **dartR** package that deals with input, conversion, reporting and data filtering. Also, some base functions to analyse data (e.g., PCoA and Fst) are included.
 
 Once the **dartRverse** package has been installed, we can load the package to check which part of the **dartRverse** has been installed.
 
@@ -145,9 +145,9 @@ library(dartRverse)
 
 ### Install additional packages
 
-Now we can install the additional packages that are part of the **dartRverse**. Depending on your needs you can install all of them or only the one you are interested.
+Now, we can install the additional packages that are part of the **dartRverse**. You can install all or only the one you want, depending on your needs.
 
-For example, if you are interested in additional functions to analyse population structure (e.g. run STRUCTURE or FastStructure) you can install the **dartR.popgen** package. If you are interested in functions that support the simulation of data you can install the **dartR.sim** package.
+For example, if you are interested in additional functions to analyse population structure (e.g. run STRUCTURE or FastStructure) you can install the **dartR.popgen** package. If you are interested in functions that support data simulation, you can install the **dartR.sim** package.
 
 You can check which packages are available and which of them you have installed by typing:
 
@@ -164,27 +164,27 @@ The currently available packages are:
 -   **dartR.captive** (estimate relatedness, support captive breeding).
 -   **dartR.sexlinked** (identify sex-linked markers, not ready yet).
 
-So to install the **dartR.sim** simply type:
+So, to install the **dartR.sim** simply type:
 
 ```{r, eval=FALSE}
 install.packages("dartR.sim")
 ```
 
-### Github repositories
+### GitHub repositories
 
-We make all of our packages available via CRAN. The reason for this is that CRAN packages follow a stringent testing before they are allowed to be uploaded to CRAN and therefore are more likely to contain less errors then packages that are available on other repositories. Nevertheless we also make our packages available during development via GitHub.
+We make all of our packages available via CRAN. This is because CRAN packages follow stringent testing before they are allowed to be uploaded to CRAN and, therefore, are more likely to contain fewer errors than packages available on other repositories. Nevertheless, we also make our packages available during development via GitHub.
 
 You can find the repositories under: <https://github.com/green-striped-gecko/dartR.base> \[for the dartR.base package\] and equivalent for the other packages.
 
-The reason why you might want to install a package from GitHub is that you want to use the latest version of the package. However, you should be aware that the packages on GitHub are not tested and therefore might contain errors. Also the packages on GitHub might be updated on a daily basis and therefore might change without notice.
+You might want to install a package from GitHub because you want to use the latest version of the package. However, you should be aware that the packages on GitHub are not tested and, therefore, might contain errors. Also, the packages on GitHub might be updated daily and, therefore, might change without notice.
 
-We use different branches and they are reflecting different stages of development and maturity.
+We use different branches, reflecting different stages of development and maturity.
 
 -   main (the main branch, which is equivalent to the current CRAN version)
--   dev (development branch, which has the latest functions that might be in the next CRAN version, but have not been tested yet)
--   dev_name (these are branches of our main developers and are used for testing and development of new functions. Installing functions from here might cause problems and should only be done if you know what you are doing)
+-   dev (development branch, which has the latest functions that might be in the next CRAN version but have not been tested yet)
+-   dev_name (These are branches of our leading developers used for testing and developing new functions. Installing functions from here might cause problems and should only be done if you know what you are doing)
 
-**dartRverse** supports the installation of GitHub version of the packages using the following syntax:
+**dartRverse** supports the installation of the GitHub version of the packages using the following syntax:
 
 ```{r, eval=FALSE}
 
@@ -192,20 +192,20 @@ dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")
 
 ```
 
-This install the dev branch of **dartR.base** from CRAN. All main and dev branches are tested if they can be installed (and some additional error checks via): <https://github.com/green-striped-gecko/dartRverse>
+This installs the dev branch of **dartR.base** from CRAN. All main and dev branches are tested to see if they can be installed (and some additional error checks via): <https://github.com/green-striped-gecko/dartRverse>
 
-Please note that you should provide the package repository (github/cran), the branch (main, dev, dev_name) and version number in case you want to report a bug. You can use the GitHub methods to report issues or use our Google Groups Forum: <https://groups.google.com/d/forum/dartr>.
+Please note that you should provide the package repository (github/cran), the branch (main, dev, dev_name) and version number in case you want to report a bug. You can use the GitHub methods to report issues or our Google Groups Forum: <https://groups.google.com/d/forum/dartr>.
 
-Due to CRAN requirements, even after installing the **dartRverse** using this approach, some of the functions require additional installation of packages. This is not to tease users, it is because we want to make sure the packages do not fall over because of an incompatibility of one function (often users do not use all functions anyway). We are working on a command that installs all packages in one go for those users that want to have all functions available. However, this is not a priority at the moment. If you want to use a function and it is not available, please install the package that is required. If you are not sure which package is required, please check the documentation of the function or ask on our Google Groups Forum. We are happy to help. ;-)
+Due to CRAN requirements, even after installing the **dartRverse** using this approach, some of the functions require additional installation of packages. This is not to tease users; we want to ensure the packages do not fall over because of an incompatibility of one function (often, users do not use all functions anyway). We are working on a command that installs all packages in one go for those users who want to have all functions available. However, this is not a priority at the moment. If you want to use a function that is unavailable, please install the required package. If you are unsure which package is required, please check the function's documentation or ask on our Google Groups Forum. We are happy to help. ;-)
 
 > **Important**
 >
-> For the Kioloa workshop we had quite a few last minute changes. Hence we will use the packages as installed on the RStudio Cloud. If you want to run the workshop on your own machine, please install the latest R \[ \>=4.3\], the latest Rstudio \[\>=2023.12\] and the dev branch GitHub version of the packages : dartR.base, dartR.data, dartR.sim, dartR.popgen, dartR.spatial, dartR.captive, dartR.sexlinked. \[e.g. installing via: `dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")`
+> For the Kioloa workshop, we had quite a few last-minute changes. Hence, we will use the packages as installed on the RStudio Cloud. If you want to run the workshop on your own machine, please install the latest R \[ \>=4.3\], the latest Rstudio \[\>=2023.12\] and the dev branch GitHub version of the packages dartR.base, dartR.data, dartR.sim, dartR.popgen, dartR.spatial, dartR.captive, dartR.sexlinked. \[e.g. installing via: `dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")`
 
 
 ## Using legacy **dartR**
 
-For whatever reason you might want to use legacy **dartR**, instead of the **dartRverse** packages \[e.g. for initial testing\]. The good news is that both packages can be installed next to each other, but you need to make sure you detach the other package. This can be done in Rstudio via the package tab by unticking the packages. Please note the order you unloud packages is important. So first the non-core packages (dartR.sim, dartR.popgen, dartR.captive, dartR.spatial), then **dartRverse** followed by the core packages dartR.base and finally dartR.data. If you do not follow the correct order you get a warning message and it will not detach the package. If you want to use code, type:
+For whatever reason, you might want to use legacy **dartR**instead of the **dartRverse** packages \[e.g. for initial testing\]. The good news is that both packages can be installed next to each other, but you must ensure you detach the other package. This can be done in Rstudio via the package tab by unticking the packages. Please note the order in your unloaded packages is essential. So first the non-core packages (dartR.sim, dartR.popgen, dartR.captive, dartR.spatial), then **dartRverse** followed by the core packages dartR.base and finally dartR.data. If you do not follow the correct order, you get a warning message, and it will not detach the package. If you want to use code, type:
 
 ```{r, eval=FALSE}
 detach("package:dartR.sim", unload = TRUE)
@@ -218,13 +218,13 @@ detach("package:dartR.base", unload = TRUE)
 detach("package:dartR.data", unload = TRUE)
 ```
 
-Now you can load the legacy **dartR** package and use it as before.
+Now, you can load and use the legacy **dartR** package as before.
 
 ```{r, eval=FALSE}
 library(dartR)
 ```
 
-To unload **dartR** you can use the Packages tab as described before or the following code:
+To unload **dartR**, you can use the Packages tab as described before or the following code:
 
 ```{r, eval=FALSE}
 detach("package:dartR", unload = TRUE)
@@ -233,9 +233,8 @@ detach("package:dartR.data", unload = TRUE)
 
 ## Using **dartRverse**
 
-To use **dartRverse** you can simply load the package and use it as before.
+To use **dartRverse**, you can load the package and use it as before.
 
 ```{r, eval=FALSE}
 library(dartRverse)
 ```
-
