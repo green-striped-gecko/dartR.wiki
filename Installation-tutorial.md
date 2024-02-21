@@ -107,7 +107,7 @@ rstudio
 
 ## Rationale
 
-We have developed a new suit of packages called **dartRverse** packages, that will replace the previous dartR package, which soon will be no longer supported. The new suit of packages are meant to be a 1:1 replacement and only in some instance very minor changes will be needed to update previous code. For example we reworked on the "output" of all functions, now being able to save figures in specified folders, which can be easier recovered and manipulated for further tweaking. The main reasons for splitting dartR into several packages and developing the **dartRverse** suit of packages was difficulty to maintain dartR, because of limits imposed by CRAN, but also limits due the the long time to test new function, when compiling the package. Therefore we were forced to split the package into several smaller packages. This has several advantages and in the best of all cases no disadvantages.
+We have developed a new suit of packages called **dartRverse**, that will replace the previous **dartR** package, which soon will be no longer supported. The **dartRverse** is meant to be a 1:1 replacement of **dartR** and only in very few instances very minor changes will be needed to update previous code. For example, we reworked the "output" of all functions, now being able to save figures in specified folders, which can be easier recovered and manipulated for further tweaking. The main reasons for splitting **dartR** into several packages and developing the **dartRverse** suit of packages was difficulty to maintain **dartR**, because of limits imposed by CRAN, but also limits due the the long time to test new functions, when compiling the package. Therefore, we were forced to split the package into several smaller packages. This has several advantages and in the best of all cases no disadvantages.
 
 -   Easier maintenance.
 -   Faster development.
@@ -115,7 +115,7 @@ We have developed a new suit of packages called **dartRverse** packages, that wi
 -   Easier to become a contributor.
 -   Have your own package developed that can be branded as part of the **dartRverse**.
 
-The main paradigm was also that for our users nothing (or at as little as possible) needed to change and all existing code and scripts should still work. Also the installation process was meant to be straightforward and finally the coexistence between dartR and **dartRverse** packages should be possible (for the interim until **dartR** will be no longer supported).
+The main paradigm was also that for our users nothing (or at as little as possible) needs to change and all existing code and scripts should still work. Also, the installation process was meant to be straightforward and finally the coexistence between **dartR** and **dartRverse** packages should be possible (for the interim until **dartR** will be no longer supported).
 
 ## Installation
 
