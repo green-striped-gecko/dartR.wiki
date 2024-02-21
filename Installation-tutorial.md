@@ -107,7 +107,7 @@ rstudio
 
 ## Rationale
 
-We have developed a new suite of packages called **dartRverse**that will replace the previous **dartR** package, which will no longer be supported. The **dartRverse** is meant to be a 1:1 replacement of **dartR**, and only in very few instances will minor changes be needed to update the previous code. For example, we reworked the "output" of all functions, now being able to save figures in specified folders, which can be quickly recovered and manipulated for further tweaking. The main reasons for splitting **dartR** into several packages and developing the **dartRverse** suit of packages was the difficulty of maintaining **dartR**because of limits imposed by CRAN, but also limits due to the long time to test new functions when compiling the package. Therefore, we were forced to split the package into several smaller packages. This has several advantages and no disadvantages in the best of all cases.
+We have developed a new suite of packages called **dartRverse** that will replace the previous **dartR** package, which will no longer be supported. The **dartRverse** is meant to be a 1:1 replacement of **dartR**, and only in very few instances will minor changes be needed to update previous code. For example, we reworked the "output" of all functions, now being able to save figures in specified folders, which can be quickly recovered and manipulated for further tweaking. The main reasons for splitting **dartR** into several packages and developing the **dartRverse** suit of packages was the difficulty of maintaining **dartR** because of limits imposed by CRAN, but also limits due to the long time to test new functions when compiling the package. Therefore, we were forced to split the package into several smaller packages. This has several advantages and no disadvantages in the best of all cases.
 
 -   Easier maintenance.
 -   Faster development.
@@ -119,16 +119,16 @@ The main paradigm was also that for our users, nothing (or at as little as possi
 
 ## Installation
 
-### install **dartRverse**
+### Install **dartRverse**
 
 ```{r, eval=FALSE}
 
-#installs the necessary Bioconductor packages
+# Install the necessary Bioconductor packages
 install.packages("devtools")
 install.packages("BiocManager")
 BiocManager::install("SNPRelate")
 
-#install dartRverse (dartRverse) & core (dartR.base, dartR.data)
+# Install dartRverse (dartRverse) & core (dartR.base, dartR.data)
 install.packages("dartRverse")
 
 ```
@@ -192,20 +192,22 @@ dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")
 
 ```
 
-This installs the dev branch of **dartR.base** from CRAN. All main and dev branches are tested to see if they can be installed (and some additional error checks via): <https://github.com/green-striped-gecko/dartRverse>
+This installs the dev branch of **dartR.base** from GitHub. All main and dev branches are tested to see if they can be installed (and some additional error checks via): <https://github.com/green-striped-gecko/dartRverse>
 
 Please note that you should provide the package repository (github/cran), the branch (main, dev, dev_name) and version number in case you want to report a bug. You can use the GitHub methods to report issues or our Google Groups Forum: <https://groups.google.com/d/forum/dartr>.
 
-Due to CRAN requirements, even after installing the **dartRverse** using this approach, some of the functions require additional installation of packages. This is not to tease users; we want to ensure the packages do not fall over because of an incompatibility of one function (often, users do not use all functions anyway). We are working on a command that installs all packages in one go for those users who want to have all functions available. However, this is not a priority at the moment. If you want to use a function that is unavailable, please install the required package. If you are unsure which package is required, please check the function's documentation or ask on our Google Groups Forum. We are happy to help. ;-)
+> **_NOTE_**
+>
+> Due to CRAN requirements, even after installing the **dartRverse** using this approach, some of the functions require additional installation of packages. This is not to tease users; we want to ensure the packages do not fall over because of an incompatibility of one function (often, users do not use all functions anyway). We are working on a command that installs all packages in one go for those users who want to have all functions available. However, this is not a priority at the moment. If you want to use a function that is unavailable, please install the required package. If you are unsure which package is required, please check the function's documentation or ask on our Google Groups Forum. We are happy to help. ;-)
 
-> **Important**
+> **_Important_**
 >
 > For the Kioloa workshop, we had quite a few last-minute changes. Hence, we will use the packages as installed on the RStudio Cloud. If you want to run the workshop on your own machine, please install the latest R \[ \>=4.3\], the latest Rstudio \[\>=2023.12\] and the dev branch GitHub version of the packages dartR.base, dartR.data, dartR.sim, dartR.popgen, dartR.spatial, dartR.captive, dartR.sexlinked. \[e.g. installing via: `dartRverse_install(package = "dartR.base", rep = "github", branch = "dev")`
 
 
 ## Using legacy **dartR**
 
-For whatever reason, you might want to use legacy **dartR**instead of the **dartRverse** packages \[e.g. for initial testing\]. The good news is that both packages can be installed next to each other, but you must ensure you detach the other package. This can be done in Rstudio via the package tab by unticking the packages. Please note the order in your unloaded packages is essential. So first the non-core packages (dartR.sim, dartR.popgen, dartR.captive, dartR.spatial), then **dartRverse** followed by the core packages dartR.base and finally dartR.data. If you do not follow the correct order, you get a warning message, and it will not detach the package. If you want to use code, type:
+For whatever reason, you might want to use legacy **dartR** instead of the **dartRverse** packages \[e.g. for initial testing\]. The good news is that both packages can be installed next to each other, but you must ensure you detach the other package. This can be done in Rstudio via the package tab by unticking the packages. Please note that the order in which you untick the packages is essential. So, first the non-core packages (dartR.sim, dartR.popgen, dartR.captive, dartR.spatial), then **dartRverse** followed by the core packages dartR.base and finally dartR.data. If you do not follow the correct order, you get a warning message, and it will not detach the package. If you want to use code, type:
 
 ```{r, eval=FALSE}
 detach("package:dartR.sim", unload = TRUE)
