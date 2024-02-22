@@ -240,3 +240,4 @@ To use **dartRverse**, you can load the package and use it as before.
 ```{r, eval=FALSE}
 library(dartRverse)
 ```
+We hope you have fun in the dartRverse  ;-)
